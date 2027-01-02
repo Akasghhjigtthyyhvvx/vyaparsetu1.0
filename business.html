@@ -6,9 +6,7 @@
 <title>Business Portal | VyaparSetu</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -26,17 +24,15 @@ header {
 }
 
 main {
-  max-width: 480px;
-  margin: 55px auto;
+  max-width: 600px;
+  margin: 45px auto;
   padding: 30px;
   background: white;
   border-radius: 14px;
   box-shadow: 0 5px 25px #00000010;
 }
 
-h2 {
-  margin-top: 0;
-}
+h2 { margin-top: 0; }
 
 label {
   display: block;
@@ -45,12 +41,18 @@ label {
   font-size: 14px;
 }
 
-input {
+input, textarea, select {
   width: 100%;
   padding: 13px;
   margin-top: 7px;
   border: 1px solid #ddd;
   border-radius: 7px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
 }
 
 button {
@@ -65,6 +67,11 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .switch {
   margin-top: 20px;
   text-align: center;
@@ -75,13 +82,24 @@ button {
   cursor: pointer;
 }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none; }
 
 #message {
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
+
+.status {
+  padding: 15px;
+  background: #fff5e9;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.logout {
+  background: #101d38;
+}
+
 </style>
 </head>
 
@@ -91,8 +109,12 @@ button {
 
 <main>
 
+<!-- REGISTRATION -->
+
 <section id="register">
+
 <h2>Register Your Business</h2>
+
 <p>Join VyaparSetu and grow your local business.</p>
 
 <form id="registerForm">
@@ -119,7 +141,11 @@ button {
 <div class="switch">
 Already registered? <a onclick="showLogin()">Login</a>
 </div>
+
 </section>
+
+
+<!-- LOGIN -->
 
 <section id="login" class="hidden">
 
@@ -143,13 +169,81 @@ New here? <a onclick="showRegister()">Register</a>
 
 </section>
 
+
+<!-- BUSINESS DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<h2>Business Owner Dashboard</h2>
+
+<p id="welcome"></p>
+
+<div class="status" id="statusBox">
+Your business status will appear here.
+</div>
+
+<form id="businessForm">
+
+<h3>Business Information</h3>
+
+<label>Business Name</label>
+<input id="profileBusinessName" required>
+
+<label>Category</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Food & Restaurant</option>
+<option>Grocery & Retail</option>
+<option>Electronics</option>
+<option>Medical & Pharmacy</option>
+<option>Repair & Services</option>
+<option>Clothing & Fashion</option>
+<option>Education</option>
+<option>Other</option>
+</select>
+
+<label>Business Description</label>
+<textarea id="description"
+placeholder="Tell customers about your business"></textarea>
+
+<label>Business Address</label>
+<textarea id="address" required></textarea>
+
+<label>Business Phone</label>
+<input id="phone" type="tel" required>
+
+<label>WhatsApp Number</label>
+<input id="whatsapp" type="tel">
+
+<label>Business Email</label>
+<input id="contactEmail" type="email">
+
+<label>Website</label>
+<input id="website" type="url"
+placeholder="https://example.com">
+
+<button type="submit" id="saveButton">
+Submit Business for Approval
+</button>
+
+</form>
+
+<button class="logout" onclick="logout()">
+Logout
+</button>
+
+</section>
+
+
 <p id="message"></p>
 
 </main>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 const SUPABASE_URL =
 "https://wrjrfpncrpcbibolbwko.supabase.co";
 
@@ -163,78 +257,388 @@ SUPABASE_KEY
 
 const message = document.getElementById("message");
 
-function showLogin() {
-document.getElementById("register").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
+function showSection(section) {
+
+["register", "login", "dashboard"].forEach(id => {
+document.getElementById(id).classList.add("hidden");
+});
+
+document.getElementById(section).classList.remove("hidden");
+
 message.textContent = "";
+
+}
+
+function showLogin() {
+showSection("login");
 }
 
 function showRegister() {
-document.getElementById("login").classList.add("hidden");
-document.getElementById("register").classList.remove("hidden");
-message.textContent = "";
+showSection("register");
 }
+
+
+// REGISTER ACCOUNT
 
 document.getElementById("registerForm")
 .addEventListener("submit", async function(e) {
 
 e.preventDefault();
 
+const button = this.querySelector("button");
+button.disabled = true;
+
 message.textContent = "Creating account...";
 
-const fullName = document.getElementById("fullName").value.trim();
-const businessName = document.getElementById("businessName").value.trim();
-const mobile = document.getElementById("mobile").value.trim();
-const email = document.getElementById("regEmail").value.trim();
-const password = document.getElementById("regPassword").value;
+const fullName =
+document.getElementById("fullName").value.trim();
+
+const businessName =
+document.getElementById("businessName").value.trim();
+
+const mobile =
+document.getElementById("mobile").value.trim();
+
+const email =
+document.getElementById("regEmail").value.trim();
+
+const password =
+document.getElementById("regPassword").value;
+
+try {
 
 const { data, error } = await db.auth.signUp({
+
 email,
 password,
+
 options: {
+
 data: {
 full_name: fullName,
 business_name: businessName,
 mobile: mobile,
 account_type: "business_owner"
 }
+
 }
+
 });
 
-if (error) {
+if (error) throw error;
+
+if (data.session) {
+
+message.textContent = "Account created successfully.";
+
+await loadDashboard(data.session.user);
+
+} else {
+
+message.textContent =
+"Account created! Please verify your email, then return here and log in.";
+
+showLogin();
+
+}
+
+} catch(error) {
+
 message.textContent = error.message;
-return;
+
+} finally {
+
+button.disabled = false;
+
 }
 
-message.textContent = data.session
-? "Account created successfully!"
-: "Please check your email to verify your account.";
-
 });
+
+
+// LOGIN
 
 document.getElementById("loginForm")
 .addEventListener("submit", async function(e) {
 
 e.preventDefault();
 
+const button = this.querySelector("button");
+button.disabled = true;
+
 message.textContent = "Signing in...";
 
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("loginPassword").value;
+try {
 
-const { data, error } = await db.auth.signInWithPassword({
+const email =
+document.getElementById("loginEmail").value.trim();
+
+const password =
+document.getElementById("loginPassword").value;
+
+const { data, error } =
+await db.auth.signInWithPassword({
 email,
 password
 });
+
+if (error) throw error;
+
+await loadDashboard(data.user);
+
+} catch(error) {
+
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+
+}
+
+});
+
+
+// LOAD OWNER DASHBOARD
+
+async function loadDashboard(user) {
+
+showSection("dashboard");
+
+document.getElementById("welcome").textContent =
+"Welcome, " +
+(user.user_metadata.full_name || user.email);
+
+message.textContent = "Loading your business details...";
+
+const { data, error } = await db
+.from("businesses")
+.select("*")
+.eq("owner_id", user.id)
+.order("created_at", { ascending: false })
+.limit(1)
+.maybeSingle();
+
+if (error) {
+
+message.textContent = error.message;
+return;
+
+}
+
+if (!data) {
+
+document.getElementById("statusBox").textContent =
+"Your business profile has not been submitted yet.";
+
+document.getElementById("saveButton").textContent =
+"Submit Business for Approval";
+
+message.textContent = "";
+
+return;
+
+}
+
+
+// Display existing information
+
+document.getElementById("profileBusinessName").value =
+data.business_name || "";
+
+document.getElementById("category").value =
+data.category || "";
+
+document.getElementById("description").value =
+data.description || "";
+
+document.getElementById("address").value =
+data.address || "";
+
+document.getElementById("phone").value =
+data.phone || "";
+
+document.getElementById("whatsapp").value =
+data.whatsapp || "";
+
+document.getElementById("contactEmail").value =
+data.contact_email || "";
+
+document.getElementById("website").value =
+data.website || "";
+
+
+document.getElementById("statusBox").textContent =
+"Business approval status: " + data.approval_status.toUpperCase();
+
+
+// Approved profiles are temporarily locked.
+// Editing them requires a separate admin-controlled workflow.
+
+if (data.approval_status === "approved") {
+
+document.querySelectorAll("#businessForm input, #businessForm textarea, #businessForm select")
+.forEach(field => field.disabled = true);
+
+document.getElementById("saveButton").disabled = true;
+
+document.getElementById("saveButton").textContent =
+"Business Approved";
+
+}
+
+message.textContent = "";
+
+}
+
+
+// SAVE BUSINESS PROFILE
+
+document.getElementById("businessForm")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const button = document.getElementById("saveButton");
+
+button.disabled = true;
+
+message.textContent = "Submitting business details...";
+
+try {
+
+const { data: authData, error: authError } =
+await db.auth.getUser();
+
+if (authError || !authData.user) {
+throw new Error("Please log in again.");
+}
+
+const user = authData.user;
+
+
+// Check whether business already exists
+
+const { data: existing, error: fetchError } = await db
+.from("businesses")
+.select("id, approval_status")
+.eq("owner_id", user.id)
+.order("created_at", { ascending: false })
+.limit(1)
+.maybeSingle();
+
+if (fetchError) throw fetchError;
+
+if (existing?.approval_status === "approved") {
+throw new Error("Your business is already approved.");
+}
+
+
+const businessData = {
+
+business_name:
+document.getElementById("profileBusinessName").value.trim(),
+
+category:
+document.getElementById("category").value,
+
+description:
+document.getElementById("description").value.trim(),
+
+address:
+document.getElementById("address").value.trim(),
+
+phone:
+document.getElementById("phone").value.trim(),
+
+whatsapp:
+document.getElementById("whatsapp").value.trim(),
+
+contact_email:
+document.getElementById("contactEmail").value.trim(),
+
+website:
+document.getElementById("website").value.trim()
+
+};
+
+
+let result;
+
+if (existing) {
+
+result = await db
+.from("businesses")
+.update(businessData)
+.eq("id", existing.id);
+
+} else {
+
+result = await db
+.from("businesses")
+.insert({
+
+...businessData,
+owner_id: user.id,
+is_published: false,
+approval_status: "pending"
+
+});
+
+}
+
+if (result.error) throw result.error;
+
+document.getElementById("statusBox").textContent =
+"Your business has been submitted for admin approval.";
+
+message.textContent =
+"Successfully submitted! Your listing is waiting for approval.";
+
+} catch(error) {
+
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+
+}
+
+});
+
+
+// LOGOUT
+
+async function logout() {
+
+const { error } = await db.auth.signOut();
 
 if (error) {
 message.textContent = error.message;
 return;
 }
 
-message.textContent = "Login successful! Dashboard integration is next.";
+showLogin();
 
-});
+message.textContent = "You have logged out successfully.";
+
+}
+
+
+// CHECK EXISTING SESSION
+
+async function checkSession() {
+
+const { data } = await db.auth.getSession();
+
+if (data.session) {
+await loadDashboard(data.session.user);
+}
+
+}
+
+checkSession();
+
 </script>
 
 </body>
