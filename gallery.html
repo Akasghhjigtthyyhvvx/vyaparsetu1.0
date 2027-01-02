@@ -1,0 +1,44 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<meta name="description" content="Explore VyaparSetu events, milestones, team activities and startup journey."> \<title>Our Gallery | VyaparSetu\</title>
+
+\<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)">\</script>
+
+\<style> \:root {   --navy:#14243a;   --orange:#f28c28;   --cream:#f7f5f0;   --white:#ffffff;   --muted:#667085; }  \*{box-sizing\:border-box}  body{   margin:0;   font-family\:Arial,sans-serif;   background\:var(--cream);   color\:var(--navy); }  a{text-decoration\:none;color\:inherit}  header{   background\:var(--white);   padding:17px 7%;   display\:flex;   align-items\:center;   justify-content\:space-between;   box-shadow:0 2px 12px #0000000a; }  .logo{   font-size:25px;   font-weight:800; }  .logo span{color\:var(--orange)}  nav{   display\:flex;   gap:24px;   align-items\:center; }  nav a{   font-size:14px;   font-weight:600; }  nav a\:hover{color\:var(--orange)}  .hero{   padding:75px 20px;   text-align\:center;   background\:var(--navy);   color\:white; }  .hero .tag{   color:#ffb45f;   font-size:13px;   font-weight:700;   letter-spacing:2px; }  .hero h1{   font-size\:clamp(35px,6vw,55px);   margin:15px 0; }  .hero p{   max-width:650px;   margin\:auto;   color:#dce3ed;   line-height:1.7; }  .gallery-section{   max-width:1200px;   margin\:auto;   padding:55px 20px 80px; }  .section-heading{   margin-bottom:30px; }  .section-heading h2{   font-size:28px;   margin-bottom:8px; }  .section-heading p{   color\:var(--muted); }  .gallery-grid{   display\:grid;   grid-template-columns\:repeat(3,1fr);   gap:22px; }  .gallery-card{   background\:white;   border-radius:13px;   overflow\:hidden;   box-shadow:0 5px 20px #14243a0b;   transition\:transform .2s; }  .gallery-card\:hover{   transform\:translateY(-5px); }  .gallery-card img{   width:100%;   height:240px;   object-fit\:cover;   display\:block;   cursor\:pointer; }  .gallery-info{   padding:17px; }  .gallery-info h3{   margin:0;   font-size:17px; }  .empty{   text-align\:center;   padding:50px 20px;   background\:white;   border-radius:12px;   color\:var(--muted);   grid-column:1/-1; }  footer{   background\:var(--navy);   color\:white;   padding:30px 7%;   text-align\:center; }  footer p{   color:#cbd5e1;   font-size:13px; }  footer a{color:#ffb45f}  .lightbox{   position\:fixed;   inset:0;   background:#000000e8;   display\:none;   justify-content\:center;   align-items\:center;   padding:20px;   z-index:10; }  .lightbox img{   max-width:95%;   max-height:85vh;   object-fit\:contain; }  .lightbox button{   position\:absolute;   top:20px;   right:25px;   background\:transparent;   color\:white;   border:0;   font-size:35px;   cursor\:pointer; }  @media(max-width:800px){   .gallery-grid{grid-template-columns\:repeat(2,1fr)}   nav{gap:12px} }  @media(max-width:550px){   header{align-items\:flex-start;flex-direction\:column;gap:15px}   nav{flex-wrap\:wrap}   .gallery-grid{grid-template-columns:1fr}   .gallery-card img{height:230px} } \</style>
+
+\</head>
+
+\<body>
+
+\<header>
+&#x20; \<a href="index.html" class="logo">Vyapar\<span>Setu\</span>\</a>
+
+&#x20; \<nav>     \<a href="index.html">Home\</a>     \<a href="index.html#businessResults">Explore Businesses\</a>     \<a href="gallery.html">Gallery\</a>     \<a href="stories.html">Success Stories\</a>     \<a href="about.html">About Us\</a>     \<a href="business.html">For Business Owners\</a>   \</nav> \</header>
+
+\<section class="hero">   \<div class="tag">OUR JOURNEY\</div>   \<h1>The VyaparSetu Gallery\</h1>   \<p>     Every milestone tells a story. Explore our startup journey,     events, meetings, achievements and the people building VyaparSetu.   \</p> \</section>
+
+\<main class="gallery-section">
+
+&#x20; \<div class="section-heading">
+&#x20;   \<h2>Moments That Matter\</h2>
+&#x20;   \<p>A glimpse into our journey of helping local businesses go digital.\</p>
+&#x20; \</div>
+
+&#x20; \<div class="gallery-grid" id="galleryGrid">
+&#x20;   \<div class="empty">Loading gallery...\</div>
+&#x20; \</div>
+
+\</main>
+
+\<footer>
+&#x20; \<div class="logo">Vyapar\<span>Setu\</span>\</div>
+&#x20; \<p>Helping Local Businesses Go Digital.\</p>
+&#x20; \<p>© \<span id="year">\</span> VyaparSetu. All rights reserved.\</p>
+&#x20; \<a href="index.html">Back to Home\</a>
+\</footer>
+
+\<div class="lightbox" id="lightbox">   \<button id="closeLightbox" aria-label="Close">\&times;\</button>   \<img id="lightboxImage" alt="VyaparSetu gallery photograph"> \</div>
+
+\<script> const SUPABASE_URL = "[https://wrjrfpncrpcbibolbwko.supabase.co](https://wrjrfpncrpcbibolbwko.supabase.co)"; const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";  const db = window\.supabase.createClient(   SUPABASE_URL,   SUPABASE_KEY );  const grid = document.getElementById("galleryGrid");  document.getElementById("year").textContent =   new Date().getFullYear();  function escapeHTML(value){   return String(value ?? "").replace(/[&<>"']/g, char => ({     "&":"\&amp;",     "<":"\&lt;",     ">":"\&gt;",     '"':"\&quot;",     "'":"\&#039;"   }[char])); }  async function loadGallery(){    const {data,error} = await db     .from("gallery")     .select("id,title,image_url,display_order")     .eq("is_published",true)     .order("display_order",{ascending\:true})     .order("created_at",{ascending\:false});    if(error){     grid.innerHTML =       '\<div class="empty">Unable to load gallery right now. Please try again later.\</div>';     console.error(error);     return;   }    if(!data || data.length===0){     grid.innerHTML = \`       \<div class="empty">         \<h3>Our gallery is growing!\</h3>         \<p>VyaparSetu moments and milestones will appear here soon.\</p>       \</div>\`;     return;   }    grid.innerHTML = data.map(item=>\`     \<article class="gallery-card">       \<img         src="${escapeHTML(item.image_url)}"         alt="${escapeHTML(item.title)}"         loading="lazy"         data-image="${escapeHTML(item.image_url)}"       >       \<div class="gallery-info">         \<h3>${escapeHTML(item.title)}\</h3>       \</div>     \</article>   \`).join("");    grid.querySelectorAll("img").forEach(img=>{     img.addEventListener("click",()=>{       document.getElementById("lightboxImage").src =         img.dataset.image;        document.getElementById("lightbox").style.display =         "flex";     });   }); }  document.getElementById("closeLightbox").addEventListener("click",()=>{   document.getElementById("lightbox").style.display="none"; });  document.getElementById("lightbox").addEventListener("click",event=>{   if(event.target.id==="lightbox"){     event.currentTarget.style.display="none";   } });  loadGallery(); \</script>
+
+\</body> \</html>
