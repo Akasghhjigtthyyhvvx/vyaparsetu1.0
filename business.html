@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +22,7 @@
 }
 
 .portal-container {
-    width: min(850px, 92%);
+    width: min(950px, 92%);
     margin: auto;
 }
 
@@ -52,6 +53,11 @@
     color: #10243a;
     font-size: 21px;
     margin-bottom: 20px;
+}
+
+.portal-card h3 {
+    color: #10243a;
+    margin-bottom: 12px;
 }
 
 .form-grid {
@@ -96,7 +102,7 @@
 }
 
 .form-group textarea {
-    min-height: 110px;
+    min-height: 100px;
     resize: vertical;
 }
 
@@ -104,7 +110,7 @@
     border: none;
     background: #f28b35;
     color: white;
-    padding: 13px 20px;
+    padding: 12px 19px;
     border-radius: 7px;
     font-weight: 700;
     font-size: 13px;
@@ -132,7 +138,7 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin-top: 22px;
+    margin-top: 20px;
 }
 
 .portal-message {
@@ -172,34 +178,39 @@
     color: #a45c12;
 }
 
-.photo-grid {
+.photo-grid,
+.product-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
     margin-top: 20px;
 }
 
-.photo-item {
+.photo-item,
+.product-item {
     border: 1px solid #e9edf1;
     border-radius: 9px;
     overflow: hidden;
     background: white;
 }
 
-.photo-item img {
+.photo-item img,
+.product-item img {
     width: 100%;
     height: 145px;
     object-fit: cover;
 }
 
-.photo-item div {
-    padding: 10px;
+.photo-item div,
+.product-item-content {
+    padding: 12px;
 }
 
-.photo-item button {
+.photo-item button,
+.product-item button {
     border: none;
-    padding: 7px 9px;
-    margin: 3px;
+    padding: 8px 10px;
+    margin: 4px 3px 0 0;
     border-radius: 5px;
     cursor: pointer;
     font-size: 11px;
@@ -207,11 +218,12 @@
     color: #10243a;
 }
 
-.photo-item button.delete-photo {
+.photo-item button.delete-photo,
+.product-item button.delete-product {
     color: #b83232;
 }
 
-.photo-item .cover-label {
+.cover-label {
     display: block;
     color: #23845b;
     font-size: 11px;
@@ -230,7 +242,80 @@
     letter-spacing: 10px;
 }
 
-@media(max-width:600px) {
+.section-description {
+    color: #788493;
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.hours-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr 90px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.hours-row strong {
+    font-size: 13px;
+    color: #344255;
+}
+
+.hours-row input[type="time"] {
+    padding: 9px;
+    border: 1px solid #dfe5eb;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.closed-control {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.product-item h4 {
+    color: #10243a;
+    margin-bottom: 6px;
+}
+
+.product-item p {
+    font-size: 12px;
+    color: #788493;
+    margin: 5px 0;
+}
+
+.product-price {
+    font-weight: 800;
+    color: #176b3b;
+    margin: 8px 0;
+}
+
+.availability-label {
+    display: inline-block;
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #e8f7ed;
+    color: #176b3b;
+    margin-bottom: 7px;
+}
+
+.availability-label.unavailable {
+    background: #fff0f0;
+    color: #a52b2b;
+}
+
+.divider {
+    height: 1px;
+    background: #edf0f3;
+    margin: 25px 0;
+}
+
+@media(max-width:650px) {
     .form-grid {
         grid-template-columns: 1fr;
     }
@@ -243,12 +328,28 @@
         padding: 20px;
     }
 
-    .photo-grid {
+    .photo-grid,
+    .product-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .portal-heading h1 {
         font-size: 27px;
+    }
+
+    .hours-row {
+        grid-template-columns: 75px 1fr 1fr;
+    }
+
+    .closed-control {
+        grid-column: 2 / -1;
+    }
+}
+
+@media(max-width:400px) {
+    .photo-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -287,22 +388,16 @@
 
             <div class="form-group full">
                 <label>Email Address</label>
-                <input
-                    type="email"
-                    id="authEmail"
+                <input type="email" id="authEmail"
                     placeholder="Enter your email"
-                    autocomplete="email"
-                >
+                    autocomplete="email">
             </div>
 
             <div class="form-group full">
                 <label>Password</label>
-                <input
-                    type="password"
-                    id="authPassword"
+                <input type="password" id="authPassword"
                     placeholder="Enter password"
-                    autocomplete="current-password"
-                >
+                    autocomplete="current-password">
             </div>
 
         </div>
@@ -319,32 +414,27 @@
 
         </div>
 
-        <!-- OTP VERIFICATION -->
-
         <div id="otpSection" class="hidden">
 
             <div style="margin-top:25px;padding:20px;background:#f5f7fa;border-radius:10px;">
 
                 <h2 style="margin-bottom:8px;">Verify Your Email</h2>
 
-                <p style="font-size:13px;color:#788493;margin-bottom:18px;">
-                    We've sent a six-digit verification code to your email address.
-                    Enter that code below to activate your VyaparSetu account.
+                <p class="section-description">
+                    We've sent a six-digit verification code to your email.
+                    Enter it below to activate your VyaparSetu account.
                 </p>
 
                 <div class="form-group">
 
                     <label>Six-Digit Verification Code</label>
 
-                    <input
-                        type="text"
-                        id="otpCode"
+                    <input type="text" id="otpCode"
                         class="otp-input"
                         placeholder="000000"
                         maxlength="6"
                         inputmode="numeric"
-                        autocomplete="one-time-code"
-                    >
+                        autocomplete="one-time-code">
 
                 </div>
 
@@ -368,6 +458,7 @@
 
     </section>
 
+
     <!-- DASHBOARD -->
 
     <section id="dashboardSection" class="hidden">
@@ -380,7 +471,9 @@
 
             <div style="margin-top:18px;">
                 Business Status:
-                <span class="portal-status" id="businessStatus">Not Registered</span>
+                <span class="portal-status" id="businessStatus">
+                    Not Registered
+                </span>
             </div>
 
             <div id="dashboardMessage" class="portal-message"></div>
@@ -393,11 +486,16 @@
 
         </div>
 
+
         <!-- BUSINESS PROFILE -->
 
-        <div class="portal-card">
+        <div class="portal-card" id="businessProfileSection">
 
             <h2>Business Information</h2>
+
+            <p class="section-description" id="profileDescription">
+                Add your business information.
+            </p>
 
             <form id="businessForm">
 
@@ -405,7 +503,8 @@
 
                     <div class="form-group full">
                         <label>Business Name *</label>
-                        <input type="text" id="businessName" required maxlength="150">
+                        <input type="text" id="businessName"
+                            required maxlength="150">
                     </div>
 
                     <div class="form-group">
@@ -439,7 +538,8 @@
 
                     <div class="form-group">
                         <label>Website</label>
-                        <input type="url" id="businessWebsite" placeholder="https://">
+                        <input type="url" id="businessWebsite"
+                            placeholder="https://">
                     </div>
 
                     <div class="form-group full">
@@ -449,19 +549,17 @@
 
                     <div class="form-group full">
                         <label>Business Description *</label>
-                        <textarea
-                            id="businessDescription"
-                            required
-                            maxlength="2000"
-                            placeholder="Describe your business, products and services"
-                        ></textarea>
+                        <textarea id="businessDescription"
+                            required maxlength="2000"
+                            placeholder="Describe your business, products and services"></textarea>
                     </div>
 
                 </div>
 
                 <div class="portal-actions">
 
-                    <button type="submit" class="portal-button" id="saveBusinessButton">
+                    <button type="submit" class="portal-button"
+                        id="saveBusinessButton">
                         Save Business Information
                     </button>
 
@@ -471,25 +569,140 @@
 
         </div>
 
+
+        <!-- OPENING HOURS -->
+
+        <div class="portal-card hidden" id="hoursSection">
+
+            <h2>Business Opening Hours</h2>
+
+            <p class="section-description">
+                Set your daily opening and closing times.
+                Select Closed for days when your business does not operate.
+            </p>
+
+            <div id="hoursEditor"></div>
+
+            <div class="portal-actions">
+
+                <button class="portal-button" id="saveHoursButton">
+                    Save Opening Hours
+                </button>
+
+            </div>
+
+            <div id="hoursMessage" class="portal-message"></div>
+
+        </div>
+
+
+        <!-- PRODUCT AND MENU MANAGEMENT -->
+
+        <div class="portal-card hidden" id="productsSection">
+
+            <h2>Products & Food Menu</h2>
+
+            <p class="section-description">
+                Add products, manage your food menu, update prices
+                and control product availability.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 id="productFormHeading">Add New Product</h3>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Product / Food Item Name *</label>
+                        <input type="text" id="productName"
+                            required maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="productCategory"
+                            placeholder="e.g. Snacks, Electronics">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price (₹) *</label>
+                        <input type="number" id="productPrice"
+                            required min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Description</label>
+                        <textarea id="productDescription"
+                            maxlength="1000"
+                            placeholder="Describe this product or food item"></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Product Image URL (optional)</label>
+                        <input type="url" id="productImage"
+                            placeholder="https://">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>
+                            <input type="checkbox" id="productAvailable" checked>
+                            Product is currently available
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="portal-actions">
+
+                    <button type="submit" class="portal-button"
+                        id="saveProductButton">
+                        Add Product
+                    </button>
+
+                    <button type="button"
+                        class="portal-button secondary hidden"
+                        id="cancelProductEdit">
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="productMessage" class="portal-message"></div>
+
+            <div class="divider"></div>
+
+            <h3>Your Listed Products</h3>
+
+            <div id="productGrid" class="product-grid">
+                <p>Loading products...</p>
+            </div>
+
+        </div>
+
+
         <!-- BUSINESS GALLERY -->
 
         <div class="portal-card" id="gallerySection">
 
             <h2>Business Photo Gallery</h2>
 
-            <p style="color:#788493;font-size:13px;margin-bottom:20px;">
+            <p class="section-description">
                 Upload photographs of your shop, products and services.
                 Maximum 5 MB per image. JPEG, PNG and WebP supported.
             </p>
 
             <div class="form-group">
                 <label>Select Business Photographs</label>
-                <input
-                    type="file"
-                    id="businessPhotos"
+                <input type="file" id="businessPhotos"
                     accept="image/jpeg,image/png,image/webp"
-                    multiple
-                >
+                    multiple>
             </div>
 
             <div class="portal-actions">
@@ -512,21 +725,44 @@
 
 </main>
 
+
 <script>
 
-const SUPABASE_URL = "https://wrjrfpncrpcbibolbwko.supabase.co";
+/* =====================================================
+   SUPABASE CONFIGURATION
+===================================================== */
 
-const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
+const SUPABASE_URL =
+    "https://wrjrfpncrpcbibolbwko.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
+
+/* =====================================================
+   GLOBAL STATE
+===================================================== */
+
 let currentUser = null;
 let currentBusiness = null;
+
 let businessLocked = false;
 let pendingOtpEmail = "";
+
+const DAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+];
 
 
 function element(id) {
@@ -558,10 +794,32 @@ function escapeText(value) {
 }
 
 
-/* AUTHENTICATION */
+function safeImageUrl(value) {
+
+    if (!value) return "";
+
+    try {
+
+        const url = new URL(value);
+
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+            return "";
+        }
+
+        return url.href;
+
+    } catch {
+
+        return "";
+
+    }
+
+}
 
 
-/* EXISTING USER LOGIN */
+/* =====================================================
+   AUTHENTICATION
+===================================================== */
 
 async function login() {
 
@@ -570,11 +828,9 @@ async function login() {
 
     if (!email || !password) {
 
-        message(
-            "authMessage",
+        message("authMessage",
             "Enter your email and password.",
-            "error"
-        );
+            "error");
 
         return;
 
@@ -601,11 +857,7 @@ async function login() {
 
     } catch (error) {
 
-        message(
-            "authMessage",
-            error.message,
-            "error"
-        );
+        message("authMessage", error.message, "error");
 
     } finally {
 
@@ -616,7 +868,9 @@ async function login() {
 }
 
 
-/* NEW ACCOUNT REGISTRATION + SEND OTP */
+/* =====================================================
+   REGISTRATION
+===================================================== */
 
 async function register() {
 
@@ -642,18 +896,11 @@ async function register() {
     try {
 
         const { data, error } = await db.auth.signUp({
-
             email,
             password
-
         });
 
         if (error) throw error;
-
-        /*
-           If email confirmation is disabled in Supabase,
-           the user may receive a session immediately.
-        */
 
         if (data.session) {
 
@@ -665,11 +912,6 @@ async function register() {
 
         }
 
-        /*
-           Email confirmation is enabled.
-           Supabase sends an OTP using the Confirm Signup template.
-        */
-
         pendingOtpEmail = email;
 
         element("otpSection").classList.remove("hidden");
@@ -678,7 +920,8 @@ async function register() {
 
         message(
             "authMessage",
-            "Your account registration has started. A six-digit verification code has been sent to " + email + ". Please check your inbox and spam folder.",
+            "A six-digit verification code has been sent to " +
+            email + ". Please check your inbox and spam folder.",
             "success"
         );
 
@@ -686,11 +929,7 @@ async function register() {
 
     } catch (error) {
 
-        message(
-            "authMessage",
-            error.message,
-            "error"
-        );
+        message("authMessage", error.message, "error");
 
     } finally {
 
@@ -701,21 +940,23 @@ async function register() {
 }
 
 
-/* VERIFY SIX-DIGIT OTP */
+/* =====================================================
+   VERIFY OTP
+===================================================== */
 
 async function verifyOtp() {
 
-    const email = pendingOtpEmail || element("authEmail").value.trim();
+    const email =
+        pendingOtpEmail ||
+        element("authEmail").value.trim();
 
     const token = element("otpCode").value.trim();
 
     if (!email) {
 
-        message(
-            "authMessage",
+        message("authMessage",
             "Please enter your registered email address.",
-            "error"
-        );
+            "error");
 
         return;
 
@@ -723,11 +964,9 @@ async function verifyOtp() {
 
     if (!/^\d{6}$/.test(token)) {
 
-        message(
-            "authMessage",
+        message("authMessage",
             "Please enter a valid six-digit verification code.",
-            "error"
-        );
+            "error");
 
         return;
 
@@ -740,13 +979,9 @@ async function verifyOtp() {
     try {
 
         const { data, error } = await db.auth.verifyOtp({
-
-            email: email,
-
-            token: token,
-
+            email,
+            token,
             type: "signup"
-
         });
 
         if (error) throw error;
@@ -754,7 +989,7 @@ async function verifyOtp() {
         if (!data.session) {
 
             throw new Error(
-                "Email verified, but your login session was not created. Please try logging in."
+                "Email verified, but your login session was not created. Please log in."
             );
 
         }
@@ -765,21 +1000,11 @@ async function verifyOtp() {
 
         element("otpCode").value = "";
 
-        message(
-            "authMessage",
-            "Your email has been verified successfully!",
-            "success"
-        );
-
         await initialiseDashboard();
 
     } catch (error) {
 
-        message(
-            "authMessage",
-            error.message,
-            "error"
-        );
+        message("authMessage", error.message, "error");
 
     } finally {
 
@@ -790,19 +1015,21 @@ async function verifyOtp() {
 }
 
 
-/* RESEND OTP */
+/* =====================================================
+   RESEND OTP
+===================================================== */
 
 async function resendOtp() {
 
-    const email = pendingOtpEmail || element("authEmail").value.trim();
+    const email =
+        pendingOtpEmail ||
+        element("authEmail").value.trim();
 
     if (!email) {
 
-        message(
-            "authMessage",
+        message("authMessage",
             "Please enter your email address first.",
-            "error"
-        );
+            "error");
 
         return;
 
@@ -815,32 +1042,25 @@ async function resendOtp() {
     try {
 
         const { error } = await db.auth.resend({
-
             type: "signup",
-
-            email: email
-
+            email
         });
 
         if (error) throw error;
 
         pendingOtpEmail = email;
 
+        element("otpCode").value = "";
+
         message(
             "authMessage",
-            "A new verification code has been sent to " + email + ". Please check your inbox.",
+            "A new verification code has been sent to " + email,
             "success"
         );
 
-        element("otpCode").value = "";
-
     } catch (error) {
 
-        message(
-            "authMessage",
-            error.message,
-            "error"
-        );
+        message("authMessage", error.message, "error");
 
     } finally {
 
@@ -851,11 +1071,21 @@ async function resendOtp() {
 }
 
 
-/* LOGOUT */
+/* =====================================================
+   LOGOUT
+===================================================== */
 
 async function logout() {
 
-    await db.auth.signOut();
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+
+        message("dashboardMessage", error.message, "error");
+
+        return;
+
+    }
 
     currentUser = null;
     currentBusiness = null;
@@ -870,10 +1100,32 @@ async function logout() {
     element("authPassword").value = "";
     element("otpCode").value = "";
 
+    resetDashboard();
+
 }
 
 
-/* INITIALISE DASHBOARD */
+function resetDashboard() {
+
+    element("photoGrid").innerHTML = "";
+    element("productGrid").innerHTML = "";
+
+    element("hoursSection").classList.add("hidden");
+    element("productsSection").classList.add("hidden");
+
+    element("hoursEditor").innerHTML = "";
+
+    element("businessForm").reset();
+    element("productForm").reset();
+
+    element("businessStatus").textContent = "Not Registered";
+
+}
+
+
+/* =====================================================
+   INITIALISE DASHBOARD
+===================================================== */
 
 async function initialiseDashboard() {
 
@@ -894,7 +1146,9 @@ async function initialiseDashboard() {
 }
 
 
-/* BUSINESS DATA */
+/* =====================================================
+   LOAD BUSINESS
+===================================================== */
 
 async function loadBusiness() {
 
@@ -923,20 +1177,33 @@ async function loadBusiness() {
 
         setFormLocked(false);
 
+        element("profileDescription").textContent =
+            "Register your business to get started.";
+
+        element("hoursSection").classList.add("hidden");
+        element("productsSection").classList.add("hidden");
+
+        element("gallerySection").classList.add("hidden");
+
         return;
 
     }
 
     fillBusinessForm(currentBusiness);
 
-    const status = currentBusiness.approval_status || "pending";
+    const status =
+        currentBusiness.approval_status || "pending";
 
     element("businessStatus").textContent =
         status.charAt(0).toUpperCase() + status.slice(1);
 
-    businessLocked =
-        status === "approved" ||
-        status === "pending";
+    /*
+       Pending: profile editable.
+       Approved: profile locked.
+       Rejected: profile locked.
+    */
+
+    businessLocked = status !== "pending";
 
     setFormLocked(businessLocked);
 
@@ -944,43 +1211,86 @@ async function loadBusiness() {
 
         message(
             "dashboardMessage",
-            "Your business is approved and visible on the marketplace. Contact the VyaparSetu team if you need to change approved business information.",
+            "Your business is approved. You can manage opening hours, products and food menu below.",
             "success"
         );
+
+        element("profileDescription").textContent =
+            "Your approved business information is protected. Contact the VyaparSetu team for profile changes.";
+
+        element("hoursSection").classList.remove("hidden");
+        element("productsSection").classList.remove("hidden");
+
+        renderHoursEditor(currentBusiness.opening_hours);
+
+        await loadProducts();
 
     } else if (status === "pending") {
 
         message(
             "dashboardMessage",
-            "Your business is awaiting admin approval. You can manage its gallery while approval is pending.",
+            "Your business is awaiting admin approval. You can edit your business information and manage your gallery while approval is pending.",
             "info"
         );
+
+        element("profileDescription").textContent =
+            "You can edit your submitted information while your application is pending.";
+
+        element("hoursSection").classList.add("hidden");
+        element("productsSection").classList.add("hidden");
 
     } else {
 
         message(
             "dashboardMessage",
-            "Your previous submission was rejected. Please review and update your information before resubmitting.",
+            "Your business application has been rejected. Your submitted business information is locked. Please contact the VyaparSetu administration team for assistance.",
             "error"
         );
 
+        element("profileDescription").textContent =
+            "Business information editing is unavailable for this application.";
+
+        element("hoursSection").classList.add("hidden");
+        element("productsSection").classList.add("hidden");
+
     }
+
+    element("gallerySection").classList.remove("hidden");
 
     await loadPhotos();
 
 }
 
 
+/* =====================================================
+   BUSINESS FORM
+===================================================== */
+
 function fillBusinessForm(business) {
 
-    element("businessName").value = business.business_name || "";
-    element("businessCategory").value = business.category || "";
-    element("businessPhone").value = business.phone || "";
-    element("businessWhatsapp").value = business.whatsapp || "";
-    element("businessEmail").value = business.contact_email || "";
-    element("businessWebsite").value = business.website || "";
-    element("businessAddress").value = business.address || "";
-    element("businessDescription").value = business.description || "";
+    element("businessName").value =
+        business.business_name || "";
+
+    element("businessCategory").value =
+        business.category || "";
+
+    element("businessPhone").value =
+        business.phone || "";
+
+    element("businessWhatsapp").value =
+        business.whatsapp || "";
+
+    element("businessEmail").value =
+        business.contact_email || "";
+
+    element("businessWebsite").value =
+        business.website || "";
+
+    element("businessAddress").value =
+        business.address || "";
+
+    element("businessDescription").value =
+        business.description || "";
 
 }
 
@@ -1007,7 +1317,9 @@ function setFormLocked(locked) {
 }
 
 
-/* SAVE BUSINESS */
+/* =====================================================
+   SAVE BUSINESS INFORMATION
+===================================================== */
 
 element("businessForm").addEventListener("submit", async event => {
 
@@ -1019,7 +1331,7 @@ element("businessForm").addEventListener("submit", async event => {
 
         message(
             "dashboardMessage",
-            "This business profile cannot currently be edited.",
+            "Business profile editing is not available for this status.",
             "error"
         );
 
@@ -1037,9 +1349,11 @@ element("businessForm").addEventListener("submit", async event => {
 
         whatsapp: element("businessWhatsapp").value.trim(),
 
-        contact_email: element("businessEmail").value.trim() || null,
+        contact_email:
+            element("businessEmail").value.trim() || null,
 
-        website: element("businessWebsite").value.trim() || null,
+        website:
+            element("businessWebsite").value.trim() || null,
 
         address: element("businessAddress").value.trim(),
 
@@ -1071,7 +1385,9 @@ element("businessForm").addEventListener("submit", async event => {
                 .from("businesses")
                 .insert({
                     ...businessData,
-                    owner_id: currentUser.id
+                    owner_id: currentUser.id,
+                    approval_status: "pending",
+                    is_published: false
                 })
                 .select()
                 .single();
@@ -1082,7 +1398,7 @@ element("businessForm").addEventListener("submit", async event => {
 
         message(
             "dashboardMessage",
-            "Business information saved successfully. It will be reviewed by the VyaparSetu administration team.",
+            "Business information saved successfully. Your application is awaiting admin review.",
             "success"
         );
 
@@ -1090,11 +1406,7 @@ element("businessForm").addEventListener("submit", async event => {
 
     } catch (error) {
 
-        message(
-            "dashboardMessage",
-            error.message,
-            "error"
-        );
+        message("dashboardMessage", error.message, "error");
 
     } finally {
 
@@ -1105,7 +1417,599 @@ element("businessForm").addEventListener("submit", async event => {
 });
 
 
-/* BUSINESS PHOTOS */
+/* =====================================================
+   OPENING HOURS EDITOR
+===================================================== */
+
+function renderHoursEditor(existingHours) {
+
+    const container = element("hoursEditor");
+
+    container.innerHTML = "";
+
+    const hours =
+        existingHours && typeof existingHours === "object"
+        ? existingHours
+        : {};
+
+    DAYS.forEach(day => {
+
+        const value = hours[day] || "";
+
+        const isClosed =
+            String(value).toLowerCase() === "closed";
+
+        let openTime = "09:00";
+        let closeTime = "18:00";
+
+        if (value && !isClosed && typeof value === "string") {
+
+            const parts = value.split(" - ");
+
+            if (parts.length === 2) {
+
+                openTime = parts[0].trim();
+                closeTime = parts[1].trim();
+
+            }
+
+        }
+
+        const row = document.createElement("div");
+
+        row.className = "hours-row";
+
+        row.dataset.day = day;
+
+        row.innerHTML = `
+
+            <strong>${day}</strong>
+
+            <input type="time"
+                class="opening-time"
+                value="${escapeText(openTime)}"
+                ${isClosed ? "disabled" : ""}>
+
+            <input type="time"
+                class="closing-time"
+                value="${escapeText(closeTime)}"
+                ${isClosed ? "disabled" : ""}>
+
+            <label class="closed-control">
+
+                <input type="checkbox"
+                    class="closed-day"
+                    ${isClosed ? "checked" : ""}>
+
+                Closed
+
+            </label>
+
+        `;
+
+        const checkbox = row.querySelector(".closed-day");
+
+        checkbox.addEventListener("change", () => {
+
+            const closed = checkbox.checked;
+
+            row.querySelector(".opening-time").disabled = closed;
+            row.querySelector(".closing-time").disabled = closed;
+
+        });
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+/* =====================================================
+   SAVE OPENING HOURS
+===================================================== */
+
+element("saveHoursButton").addEventListener("click", async () => {
+
+    if (
+        !currentUser ||
+        !currentBusiness ||
+        currentBusiness.approval_status !== "approved"
+    ) {
+
+        message(
+            "hoursMessage",
+            "Only approved business owners can update opening hours.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const rows = element("hoursEditor").querySelectorAll(".hours-row");
+
+    const hours = {};
+
+    for (const row of rows) {
+
+        const day = row.dataset.day;
+
+        const closed = row.querySelector(".closed-day").checked;
+
+        const opening =
+            row.querySelector(".opening-time").value;
+
+        const closing =
+            row.querySelector(".closing-time").value;
+
+        if (closed) {
+
+            hours[day] = "Closed";
+
+            continue;
+
+        }
+
+        if (!opening || !closing) {
+
+            message(
+                "hoursMessage",
+                "Please enter both opening and closing times for " + day + ".",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (opening >= closing) {
+
+            message(
+                "hoursMessage",
+                "Closing time must be later than opening time on " + day + ".",
+                "error"
+            );
+
+            return;
+
+        }
+
+        hours[day] = opening + " - " + closing;
+
+    }
+
+    const button = element("saveHoursButton");
+
+    button.disabled = true;
+
+    try {
+
+        const { error } = await db.rpc(
+            "update_owned_business_opening_hours",
+            {
+                p_business_id: currentBusiness.id,
+                p_opening_hours: hours
+            }
+        );
+
+        if (error) throw error;
+
+        currentBusiness.opening_hours = hours;
+
+        message(
+            "hoursMessage",
+            "Business opening hours updated successfully.",
+            "success"
+        );
+
+    } catch (error) {
+
+        message("hoursMessage", error.message, "error");
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+
+/* =====================================================
+   PRODUCT FORM RESET
+===================================================== */
+
+function resetProductForm() {
+
+    element("productForm").reset();
+
+    element("productId").value = "";
+
+    element("productAvailable").checked = true;
+
+    element("productFormHeading").textContent =
+        "Add New Product";
+
+    element("saveProductButton").textContent =
+        "Add Product";
+
+    element("cancelProductEdit").classList.add("hidden");
+
+}
+
+
+/* =====================================================
+   LOAD PRODUCTS
+===================================================== */
+
+async function loadProducts() {
+
+    if (!currentBusiness || !currentUser) return;
+
+    const grid = element("productGrid");
+
+    grid.innerHTML = "<p>Loading products...</p>";
+
+    const { data, error } = await db
+        .from("products")
+        .select("*")
+        .eq("business_id", currentBusiness.id)
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        grid.innerHTML = "";
+
+        message("productMessage", error.message, "error");
+
+        return;
+
+    }
+
+    grid.innerHTML = "";
+
+    if (!data || !data.length) {
+
+        grid.innerHTML =
+            "<p>You have not added any products yet.</p>";
+
+        return;
+
+    }
+
+    data.forEach(product => {
+
+        const card = document.createElement("article");
+
+        card.className = "product-item";
+
+        const image = safeImageUrl(product.image_url);
+
+        card.innerHTML = `
+
+            ${
+                image
+                ? `<img src="${escapeText(image)}"
+                     alt="${escapeText(product.product_name)}"
+                     loading="lazy">`
+                : ""
+            }
+
+            <div class="product-item-content">
+
+                <span class="availability-label ${
+                    product.is_available ? "" : "unavailable"
+                }">
+                    ${product.is_available ? "Available" : "Unavailable"}
+                </span>
+
+                <h4>${escapeText(product.product_name)}</h4>
+
+                <p>${escapeText(product.category || "General")}</p>
+
+                <p>${escapeText(product.description || "")}</p>
+
+                <div class="product-price">
+                    ₹${Number(product.price || 0).toFixed(2)}
+                </div>
+
+                <button type="button" class="edit-product">
+                    Edit
+                </button>
+
+                <button type="button" class="toggle-product">
+                    ${product.is_available ? "Mark Unavailable" : "Mark Available"}
+                </button>
+
+                <button type="button" class="delete-product">
+                    Delete
+                </button>
+
+            </div>
+
+        `;
+
+        card.querySelector(".edit-product").addEventListener(
+            "click",
+            () => editProduct(product)
+        );
+
+        card.querySelector(".toggle-product").addEventListener(
+            "click",
+            () => toggleProductAvailability(product)
+        );
+
+        card.querySelector(".delete-product").addEventListener(
+            "click",
+            () => deleteProduct(product)
+        );
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   ADD / EDIT PRODUCT
+===================================================== */
+
+element("productForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (
+        !currentUser ||
+        !currentBusiness ||
+        currentBusiness.approval_status !== "approved"
+    ) {
+
+        message(
+            "productMessage",
+            "Product management is available only for approved businesses.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const name = element("productName").value.trim();
+
+    const price = Number(element("productPrice").value);
+
+    const image = element("productImage").value.trim();
+
+    if (!name || !Number.isFinite(price) || price < 0) {
+
+        message(
+            "productMessage",
+            "Enter a valid product name and price.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (image && !safeImageUrl(image)) {
+
+        message(
+            "productMessage",
+            "Please enter a valid HTTP or HTTPS image URL.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const productData = {
+
+        business_id: currentBusiness.id,
+
+        owner_id: currentUser.id,
+
+        product_name: name,
+
+        description:
+            element("productDescription").value.trim() || null,
+
+        category:
+            element("productCategory").value.trim() || null,
+
+        price,
+
+        image_url: image || null,
+
+        is_available: element("productAvailable").checked
+
+    };
+
+    const productId = element("productId").value;
+
+    const button = element("saveProductButton");
+
+    button.disabled = true;
+
+    try {
+
+        let result;
+
+        if (productId) {
+
+            result = await db
+                .from("products")
+                .update(productData)
+                .eq("id", productId)
+                .eq("business_id", currentBusiness.id)
+                .eq("owner_id", currentUser.id);
+
+        } else {
+
+            result = await db
+                .from("products")
+                .insert(productData);
+
+        }
+
+        if (result.error) throw result.error;
+
+        message(
+            "productMessage",
+            productId
+                ? "Product updated successfully."
+                : "Product added successfully.",
+            "success"
+        );
+
+        resetProductForm();
+
+        await loadProducts();
+
+    } catch (error) {
+
+        message("productMessage", error.message, "error");
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+
+/* =====================================================
+   EDIT PRODUCT
+===================================================== */
+
+function editProduct(product) {
+
+    element("productId").value = product.id;
+
+    element("productName").value =
+        product.product_name || "";
+
+    element("productCategory").value =
+        product.category || "";
+
+    element("productPrice").value =
+        product.price ?? "";
+
+    element("productDescription").value =
+        product.description || "";
+
+    element("productImage").value =
+        product.image_url || "";
+
+    element("productAvailable").checked =
+        product.is_available;
+
+    element("productFormHeading").textContent =
+        "Edit Product";
+
+    element("saveProductButton").textContent =
+        "Save Changes";
+
+    element("cancelProductEdit").classList.remove("hidden");
+
+    element("productFormHeading").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+element("cancelProductEdit").addEventListener("click", resetProductForm);
+
+
+/* =====================================================
+   PRODUCT AVAILABILITY
+===================================================== */
+
+async function toggleProductAvailability(product) {
+
+    const newStatus = !product.is_available;
+
+    try {
+
+        const { error } = await db
+            .from("products")
+            .update({
+                is_available: newStatus
+            })
+            .eq("id", product.id)
+            .eq("business_id", currentBusiness.id)
+            .eq("owner_id", currentUser.id);
+
+        if (error) throw error;
+
+        message(
+            "productMessage",
+            newStatus
+                ? "Product is now available."
+                : "Product has been marked unavailable.",
+            "success"
+        );
+
+        await loadProducts();
+
+    } catch (error) {
+
+        message("productMessage", error.message, "error");
+
+    }
+
+}
+
+
+/* =====================================================
+   DELETE PRODUCT
+===================================================== */
+
+async function deleteProduct(product) {
+
+    if (!confirm(
+        "Are you sure you want to delete " +
+        product.product_name + "?"
+    )) return;
+
+    try {
+
+        const { error } = await db
+            .from("products")
+            .delete()
+            .eq("id", product.id)
+            .eq("business_id", currentBusiness.id)
+            .eq("owner_id", currentUser.id);
+
+        if (error) throw error;
+
+        message(
+            "productMessage",
+            "Product deleted successfully.",
+            "success"
+        );
+
+        await loadProducts();
+
+    } catch (error) {
+
+        message("productMessage", error.message, "error");
+
+    }
+
+}
+
+
+/* =====================================================
+   BUSINESS PHOTO GALLERY
+===================================================== */
 
 async function loadPhotos() {
 
@@ -1151,7 +2055,7 @@ async function loadPhotos() {
 
             controls.appendChild(label);
 
-        } else {
+        } else if (currentBusiness.approval_status === "pending") {
 
             const coverButton = document.createElement("button");
 
@@ -1163,17 +2067,20 @@ async function loadPhotos() {
 
         }
 
-        const deleteButton = document.createElement("button");
+        if (currentBusiness.approval_status === "pending") {
 
-        deleteButton.className = "delete-photo";
-        deleteButton.textContent = "Delete";
+            const deleteButton = document.createElement("button");
 
-        deleteButton.onclick = () => deletePhoto(photo);
+            deleteButton.className = "delete-photo";
+            deleteButton.textContent = "Delete";
 
-        controls.appendChild(deleteButton);
+            deleteButton.onclick = () => deletePhoto(photo);
+
+            controls.appendChild(deleteButton);
+
+        }
 
         item.appendChild(image);
-
         item.appendChild(controls);
 
         grid.appendChild(item);
@@ -1183,7 +2090,9 @@ async function loadPhotos() {
 }
 
 
-/* UPLOAD PHOTOS */
+/* =====================================================
+   UPLOAD PHOTOS
+===================================================== */
 
 element("uploadPhotosButton").addEventListener("click", async () => {
 
@@ -1211,11 +2120,17 @@ element("uploadPhotosButton").addEventListener("click", async () => {
 
     }
 
-    const files = Array.from(element("businessPhotos").files || []);
+    const files = Array.from(
+        element("businessPhotos").files || []
+    );
 
     if (!files.length) {
 
-        message("galleryMessage", "Select at least one photograph.", "error");
+        message(
+            "galleryMessage",
+            "Select at least one photograph.",
+            "error"
+        );
 
         return;
 
@@ -1231,16 +2146,30 @@ element("uploadPhotosButton").addEventListener("click", async () => {
 
         for (const file of files) {
 
-            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-                throw new Error("Only JPEG, PNG and WebP images are allowed.");
+            if (![
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ].includes(file.type)) {
+
+                throw new Error(
+                    "Only JPEG, PNG and WebP images are allowed."
+                );
+
             }
 
             if (file.size > 5 * 1024 * 1024) {
-                throw new Error("Each image must be 5 MB or smaller.");
+
+                throw new Error(
+                    "Each image must be 5 MB or smaller."
+                );
+
             }
 
-            const safeName = file.name
-                .replace(/[^a-zA-Z0-9._-]/g, "_");
+            const safeName = file.name.replace(
+                /[^a-zA-Z0-9._-]/g,
+                "_"
+            );
 
             const filePath =
                 `businesses/${currentUser.id}/${currentBusiness.id}/${Date.now()}_${crypto.randomUUID()}_${safeName}`;
@@ -1311,33 +2240,25 @@ element("uploadPhotosButton").addEventListener("click", async () => {
 });
 
 
-/* SET COVER PHOTO */
+/* =====================================================
+   SET COVER PHOTO
+===================================================== */
 
 async function setCover(photo) {
 
-    if (!currentBusiness || currentBusiness.approval_status !== "pending") return;
+    if (
+        !currentBusiness ||
+        currentBusiness.approval_status !== "pending"
+    ) return;
 
-    const { data: existing, error: readError } = await db
-        .from("business_photos")
-        .select("id")
-        .eq("business_id", currentBusiness.id);
-
-    if (readError) {
-
-        message("galleryMessage", readError.message, "error");
-
-        return;
-
-    }
-
-    const { error: updateError } = await db
+    const { error: resetError } = await db
         .from("business_photos")
         .update({ is_cover: false })
         .eq("business_id", currentBusiness.id);
 
-    if (updateError) {
+    if (resetError) {
 
-        message("galleryMessage", updateError.message, "error");
+        message("galleryMessage", resetError.message, "error");
 
         return;
 
@@ -1357,18 +2278,27 @@ async function setCover(photo) {
 
     }
 
-    message("galleryMessage", "Cover photo updated.", "success");
+    message(
+        "galleryMessage",
+        "Cover photo updated successfully.",
+        "success"
+    );
 
     await loadPhotos();
 
 }
 
 
-/* DELETE PHOTO */
+/* =====================================================
+   DELETE PHOTO
+===================================================== */
 
 async function deletePhoto(photo) {
 
-    if (!currentBusiness || currentBusiness.approval_status !== "pending") return;
+    if (
+        !currentBusiness ||
+        currentBusiness.approval_status !== "pending"
+    ) return;
 
     if (!confirm("Delete this business photograph?")) return;
 
@@ -1390,14 +2320,20 @@ async function deletePhoto(photo) {
         .from("vyaparsetu-media")
         .remove([photo.storage_path]);
 
-    message("galleryMessage", "Photograph deleted.", "success");
+    message(
+        "galleryMessage",
+        "Photograph deleted successfully.",
+        "success"
+    );
 
     await loadPhotos();
 
 }
 
 
-/* BUTTON EVENTS */
+/* =====================================================
+   BUTTON EVENTS
+===================================================== */
 
 element("loginButton").addEventListener("click", login);
 
@@ -1410,17 +2346,23 @@ element("resendOtpButton").addEventListener("click", resendOtp);
 element("logoutButton").addEventListener("click", logout);
 
 
-/* ALLOW ONLY NUMBERS IN OTP INPUT */
+/* =====================================================
+   OTP INPUT RESTRICTION
+===================================================== */
 
 element("otpCode").addEventListener("input", () => {
 
     element("otpCode").value =
-        element("otpCode").value.replace(/\D/g, "").slice(0, 6);
+        element("otpCode").value
+            .replace(/\D/g, "")
+            .slice(0, 6);
 
 });
 
 
-/* RESTORE EXISTING LOGIN */
+/* =====================================================
+   RESTORE SESSION
+===================================================== */
 
 (async function restoreSession() {
 
@@ -1438,3 +2380,4 @@ element("otpCode").addEventListener("input", () => {
 
 </body>
 </html>
+```
