@@ -1,444 +1,503 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<!DOCTYPE html>
 
-    <meta name="theme-color" content="#10243a">
-    <meta name="description" content="Discover local shops, products, food and services near you with VyaparSetu.">
+\<html lang="en">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>VyaparSetu | Discover Local Businesses</title>
+```
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Discover local shops, products, food and services near you with VyaparSetu.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>VyaparSetu | Discover Local Businesses</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+```
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
+\</head>
 
-<body>
+\<body>
 
-<!-- HEADER -->
+\<header class="site-header">
+&#x20;   \<div class="container nav-container">
 
-<header class="site-header">
+```
+    <a href="index.html" class="brand">
+        <span class="brand-icon">V</span>
+        <span class="brand-name">VyaparSetu</span>
+    </a>
 
-    <div class="container nav-container">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
 
+    <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore Businesses</a>
+        <a href="#categories">Categories</a>
+        <a href="#official">VyaparSetu Updates</a>
+        <a href="business.html" class="owner-nav">For Business Owners</a>
+
+        <button type="button" id="customerAccountButton" class="outline-button">
+            Login / Register
+        </button>
+
+        <button type="button" id="openCartButton" class="primary-button">
+            🛒 Cart <span id="cartCount">0</span>
+        </button>
+    </nav>
+
+</div>
+```
+
+\</header>
+
+\<main>
+
+\<!-- HERO -->
+
+\<section class="hero-section" id="home">
+&#x20;   \<div class="container hero-content">
+
+```
+    <span class="eyebrow">YOUR LOCAL MARKETPLACE</span>
+
+    <h1>
+        Discover Local Businesses.<br>
+        <span>Shop Local, Grow Local.</span>
+    </h1>
+
+    <p>
+        Find nearby shops, products, food and services.
+        Connect with local businesses through one platform.
+    </p>
+
+    <div class="search-container">
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="search"
+                id="businessSearch"
+                placeholder="Search shops, products, food or services..."
+                autocomplete="off"
+            >
+
+            <button id="searchButton" type="button">Search</button>
+        </div>
+
+        <div class="search-suggestions">
+            <span>Popular:</span>
+            <button class="search-tag" data-search="Medical Store">Medical Store</button>
+            <button class="search-tag" data-search="Restaurant">Restaurant</button>
+            <button class="search-tag" data-search="Mobile Repair">Mobile Repair</button>
+        </div>
+    </div>
+
+    <button type="button" id="nearMeButton" class="primary-button">
+        📍 Find Businesses Near Me
+    </button>
+
+    <p id="locationMessage" aria-live="polite"></p>
+
+</div>
+```
+
+\</section>
+
+\<!-- CATEGORIES -->
+
+\<section class="section categories-section" id="categories">
+&#x20;   \<div class="container">
+
+```
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE BY CATEGORY</span>
+            <h2>What are you looking for?</h2>
+            <p>Explore businesses across different categories.</p>
+        </div>
+    </div>
+
+    <div class="category-grid" id="categoryGrid">
+
+        <button class="category-card" data-category="Food">
+            <span class="category-icon">🍽️</span>
+            <strong>Food & Restaurants</strong>
+            <small>Restaurants and food shops</small>
+        </button>
+
+        <button class="category-card" data-category="Medical">
+            <span class="category-icon">💊</span>
+            <strong>Medical Stores</strong>
+            <small>Pharmacies and healthcare shops</small>
+        </button>
+
+        <button class="category-card" data-category="Electronics">
+            <span class="category-icon">📱</span>
+            <strong>Electronics</strong>
+            <small>Electronic products and shops</small>
+        </button>
+
+        <button class="category-card" data-category="Clothing">
+            <span class="category-icon">👕</span>
+            <strong>Clothing</strong>
+            <small>Fashion and clothing stores</small>
+        </button>
+
+        <button class="category-card" data-category="Repair">
+            <span class="category-icon">🔧</span>
+            <strong>Repair Services</strong>
+            <small>Repair and maintenance</small>
+        </button>
+
+        <button class="category-card" data-category="Other">
+            <span class="category-icon">🏪</span>
+            <strong>Other Businesses</strong>
+            <small>Discover more local shops</small>
+        </button>
+
+    </div>
+</div>
+```
+
+\</section>
+
+\<!-- BUSINESS LISTINGS -->
+
+\<section class="section listings-section" id="explore">
+&#x20;   \<div class="container">
+
+```
+    <div class="section-heading listings-heading">
+        <div>
+            <span class="eyebrow">DISCOVER YOUR MARKET</span>
+            <h2>Explore Local Businesses</h2>
+            <p>Find businesses and services listed on VyaparSetu.</p>
+        </div>
+
+        <button class="outline-button" id="clearFilters" type="button">
+            Clear Filters
+        </button>
+    </div>
+
+    <div class="filter-bar">
+
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Food">Food & Restaurants</option>
+            <option value="Medical">Medical</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Repair">Repair Services</option>
+        </select>
+
+        <input
+            type="text"
+            id="locationFilter"
+            placeholder="Filter by locality or address"
+        >
+
+    </div>
+
+    <div id="businessResults" class="business-grid">
+        <div class="loading-state">Loading local businesses...</div>
+    </div>
+
+    <div id="noBusinesses" class="empty-state" hidden>
+        <div class="empty-icon">🏪</div>
+        <h3>No businesses found</h3>
+        <p>
+            Try another search or category.
+            New businesses will appear here after approval.
+        </p>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<!-- BUSINESS OWNER CTA -->
+
+\<section class="owner-section">
+&#x20;   \<div class="container owner-content">
+
+```
+    <div>
+        <span class="eyebrow">FOR LOCAL BUSINESS OWNERS</span>
+        <h2>Take Your Local Business Online.</h2>
+
+        <p>
+            Build your digital presence, showcase your products
+            and help more customers discover your business.
+        </p>
+
+        <a href="business.html" class="primary-button">
+            Register Your Business →
+        </a>
+    </div>
+
+    <div class="owner-visual">
+        <div class="owner-visual-icon">🏪</div>
+        <span>Local Business</span>
+        <strong>Digital Visibility</strong>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<!-- OFFICIAL CONTENT -->
+
+\<section class="section official-section" id="official">
+&#x20;   \<div class="container">
+
+```
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BEHIND VYAPARSETU</span>
+            <h2>Our Journey & Updates</h2>
+            <p>Discover our activities, achievements, events and stories.</p>
+        </div>
+    </div>
+
+    <div class="official-grid">
+
+        <a href="gallery.html" class="official-card">
+            <div class="official-card-icon">📸</div>
+            <h3>Our Gallery</h3>
+            <p>Explore VyaparSetu events, meetings, presentations and activities.</p>
+            <span>Explore Gallery →</span>
+        </a>
+
+        <a href="stories.html" class="official-card">
+            <div class="official-card-icon">🌟</div>
+            <h3>Success Stories</h3>
+            <p>Discover inspiring stories and the growth of local businesses.</p>
+            <span>Read Stories →</span>
+        </a>
+
+        <a href="about.html" class="official-card">
+            <div class="official-card-icon">🌐</div>
+            <h3>About VyaparSetu</h3>
+            <p>Learn about our mission to help local businesses go digital.</p>
+            <span>Know More →</span>
+        </a>
+
+    </div>
+</div>
+```
+
+\</section>
+
+\<!-- BUSINESS DETAIL MODAL -->
+
+\<div class="modal-overlay" id="businessModal" hidden>
+&#x20;   \<div class="business-modal">
+
+```
+    <button class="modal-close" id="closeBusinessModal" aria-label="Close">×</button>
+
+    <div id="businessModalContent"></div>
+
+</div>
+```
+
+\</div>
+
+\<!-- CUSTOMER ACCOUNT MODAL -->
+
+\<div class="modal-overlay" id="customerAccountModal" hidden>
+&#x20;   \<div class="business-modal customer-modal">
+
+```
+    <button class="modal-close" id="closeCustomerAccount" aria-label="Close">×</button>
+
+    <div class="customer-account-content">
+
+        <span class="eyebrow">WELCOME TO VYAPARSETU</span>
+        <h2 id="customerAuthTitle">Customer Login</h2>
+
+        <p>Login or create an account to place orders and manage your purchases.</p>
+
+        <form id="customerAuthForm">
+
+            <label for="customerName">Full Name</label>
+            <input id="customerName" type="text" placeholder="Your full name" autocomplete="name">
+
+            <label for="customerEmail">Email Address</label>
+            <input id="customerEmail" type="email" placeholder="Your email address" required autocomplete="email">
+
+            <label for="customerPassword">Password</label>
+            <input id="customerPassword" type="password" placeholder="Enter password" required autocomplete="current-password">
+
+            <button type="submit" id="customerAuthSubmit" class="primary-button">
+                Login
+            </button>
+
+        </form>
+
+        <button type="button" id="customerAuthSwitch" class="outline-button">
+            Create a new account
+        </button>
+
+        <p id="customerAuthMessage" aria-live="polite"></p>
+
+    </div>
+</div>
+```
+
+\</div>
+
+\<!-- CART MODAL -->
+
+\<div class="modal-overlay" id="cartModal" hidden>     \<div class="business-modal">
+
+```
+    <button class="modal-close" id="closeCartModal" aria-label="Close">×</button>
+
+    <div class="cart-content">
+
+        <span class="eyebrow">YOUR SHOPPING</span>
+        <h2>Your Cart</h2>
+
+        <div id="cartItems">
+            <p>Your cart is currently empty.</p>
+        </div>
+
+        <div id="cartSummary"></div>
+
+        <button type="button" id="checkoutButton" class="primary-button">
+            Proceed to Checkout
+        </button>
+
+    </div>
+</div>
+```
+
+\</div>
+
+\<!-- CHECKOUT MODAL -->
+
+\<div class="modal-overlay" id="checkoutModal" hidden>     \<div class="business-modal">
+
+```
+    <button class="modal-close" id="closeCheckoutModal" aria-label="Close">×</button>
+
+    <div class="checkout-content">
+
+        <span class="eyebrow">COMPLETE YOUR ORDER</span>
+        <h2>Checkout</h2>
+
+        <form id="checkoutForm">
+
+            <label for="checkoutName">Full Name</label>
+            <input id="checkoutName" type="text" required>
+
+            <label for="checkoutPhone">Mobile Number</label>
+            <input id="checkoutPhone" type="tel" required pattern="[0-9]{10}" maxlength="10">
+
+            <label for="checkoutAddress">Pickup Address / Locality</label>
+            <textarea id="checkoutAddress" rows="3" required></textarea>
+
+            <label for="checkoutNotes">Additional Notes (Optional)</label>
+            <textarea id="checkoutNotes" rows="2"></textarea>
+
+            <div class="payment-method-box">
+                <strong>Payment Method</strong>
+                <p>Pay at Pickup</p>
+                <small>Pay the business directly when you collect your order.</small>
+            </div>
+
+            <button type="submit" id="placeOrderButton" class="primary-button">
+                Place Order
+            </button>
+
+            <p id="checkoutMessage" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</div>
+```
+
+\</div>
+
+\<!-- CUSTOMER ACCOUNT / ORDERS -->
+
+\<div class="modal-overlay" id="customerProfileModal" hidden>     \<div class="business-modal">
+
+```
+    <button class="modal-close" id="closeCustomerProfile" aria-label="Close">×</button>
+
+    <div class="customer-profile-content">
+
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h2>My Account</h2>
+
+        <div id="customerProfileDetails"></div>
+
+        <h3>My Orders</h3>
+
+        <div id="customerOrderHistory">
+            <p>Loading your orders...</p>
+        </div>
+
+        <button type="button" id="customerLogoutButton" class="outline-button">
+            Logout
+        </button>
+
+    </div>
+</div>
+```
+
+\</div>
+
+\</main>
+
+\<!-- FOOTER -->
+
+\<footer class="site-footer">     \<div class="container footer-content">
+
+```
+    <div class="footer-brand">
         <a href="index.html" class="brand">
             <span class="brand-icon">V</span>
             <span class="brand-name">VyaparSetu</span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-            ☰
-        </button>
-
-        <nav class="main-nav" id="mainNav">
-
-            <a href="#home">Home</a>
-
-            <a href="#explore">Explore Businesses</a>
-
-            <a href="#categories">Categories</a>
-
-            <a href="#official">VyaparSetu Updates</a>
-
-            <a href="business.html" class="owner-nav">
-                For Business Owners
-            </a>
-
-        </nav>
-
+        <p>Helping Local Businesses Go Digital.</p>
     </div>
 
-</header>
-
-
-<!-- HERO SECTION -->
-
-<main>
-
-<section class="hero-section" id="home">
-
-    <div class="container hero-content">
-
-        <span class="eyebrow">YOUR LOCAL MARKETPLACE</span>
-
-        <h1>
-            Discover Local Businesses.<br>
-            <span>Shop Local, Grow Local.</span>
-        </h1>
-
-        <p>
-            Find nearby shops, products, food and services.
-            Connect with local businesses through one platform.
-        </p>
-
-        <!-- SEARCH -->
-
-        <div class="search-container">
-
-            <div class="search-box">
-
-                <span class="search-icon">⌕</span>
-
-                <input
-                    type="search"
-                    id="businessSearch"
-                    placeholder="Search shops, products, food or services..."
-                    autocomplete="off"
-                >
-
-                <button id="searchButton" type="button">
-                    Search
-                </button>
-
-            </div>
-
-            <div class="search-suggestions">
-                <span>Popular:</span>
-                <button class="search-tag" data-search="Medical Store">Medical Store</button>
-                <button class="search-tag" data-search="Restaurant">Restaurant</button>
-                <button class="search-tag" data-search="Mobile Repair">Mobile Repair</button>
-            </div>
-
-        </div>
-
+    <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#explore">Businesses</a>
+        <a href="#categories">Categories</a>
+        <a href="business.html">Business Registration</a>
     </div>
 
-</section>
-
-
-<!-- CATEGORIES -->
-
-<section class="section categories-section" id="categories">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div>
-                <span class="eyebrow">EXPLORE BY CATEGORY</span>
-                <h2>What are you looking for?</h2>
-                <p>Explore businesses across different categories.</p>
-            </div>
-
-        </div>
-
-        <div class="category-grid" id="categoryGrid">
-
-            <button class="category-card" data-category="Food">
-                <span class="category-icon">🍽️</span>
-                <strong>Food & Restaurants</strong>
-                <small>Restaurants and food shops</small>
-            </button>
-
-            <button class="category-card" data-category="Medical">
-                <span class="category-icon">💊</span>
-                <strong>Medical Stores</strong>
-                <small>Pharmacies and healthcare shops</small>
-            </button>
-
-            <button class="category-card" data-category="Electronics">
-                <span class="category-icon">📱</span>
-                <strong>Electronics</strong>
-                <small>Electronic products and shops</small>
-            </button>
-
-            <button class="category-card" data-category="Clothing">
-                <span class="category-icon">👕</span>
-                <strong>Clothing</strong>
-                <small>Fashion and clothing stores</small>
-            </button>
-
-            <button class="category-card" data-category="Repair">
-                <span class="category-icon">🔧</span>
-                <strong>Repair Services</strong>
-                <small>Repair and maintenance</small>
-            </button>
-
-            <button class="category-card" data-category="Other">
-                <span class="category-icon">🏪</span>
-                <strong>Other Businesses</strong>
-                <small>Discover more local shops</small>
-            </button>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- BUSINESS LISTINGS -->
-
-<section class="section listings-section" id="explore">
-
-    <div class="container">
-
-        <div class="section-heading listings-heading">
-
-            <div>
-                <span class="eyebrow">DISCOVER YOUR MARKET</span>
-                <h2>Explore Local Businesses</h2>
-                <p>Find businesses and services listed on VyaparSetu.</p>
-            </div>
-
-            <button class="outline-button" id="clearFilters" type="button">
-                Clear Filters
-            </button>
-
-        </div>
-
-
-        <!-- FILTER BAR -->
-
-        <div class="filter-bar">
-
-            <select id="categoryFilter" aria-label="Filter by category">
-                <option value="">All Categories</option>
-                <option value="Food">Food & Restaurants</option>
-                <option value="Medical">Medical</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Clothing">Clothing</option>
-                <option value="Repair">Repair Services</option>
-            </select>
-
-            <input
-                type="text"
-                id="locationFilter"
-                placeholder="Filter by locality or address"
-            >
-
-        </div>
-
-
-        <!-- RESULTS -->
-
-        <div id="businessResults" class="business-grid">
-
-            <div class="loading-state">
-                Loading local businesses...
-            </div>
-
-        </div>
-
-
-        <div id="noBusinesses" class="empty-state" hidden>
-
-            <div class="empty-icon">🏪</div>
-
-            <h3>No businesses found</h3>
-
-            <p>
-                Try another search or category.
-                New businesses will appear here after approval.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- BUSINESS OWNER CTA -->
-
-<section class="owner-section">
-
-    <div class="container owner-content">
-
-        <div>
-            <span class="eyebrow">FOR LOCAL BUSINESS OWNERS</span>
-
-            <h2>Take Your Local Business Online.</h2>
-
-            <p>
-                Build your digital presence, showcase your products
-                and help more customers discover your business.
-            </p>
-
-            <a href="business.html" class="primary-button">
-                Register Your Business →
-            </a>
-
-        </div>
-
-        <div class="owner-visual">
-            <div class="owner-visual-icon">🏪</div>
-            <span>Local Business</span>
-            <strong>Digital Visibility</strong>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- OFFICIAL VYAPARSETU CONTENT -->
-
-<section class="section official-section" id="official">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div>
-                <span class="eyebrow">BEHIND VYAPARSETU</span>
-
-                <h2>Our Journey & Updates</h2>
-
-                <p>
-                    Discover our activities, achievements,
-                    events and stories.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="official-grid">
-
-            <!-- OFFICIAL GALLERY -->
-
-            <a href="gallery.html" class="official-card">
-
-                <div class="official-card-icon">📸</div>
-
-                <h3>Our Gallery</h3>
-
-                <p>
-                    Explore VyaparSetu events, meetings,
-                    presentations and activities.
-                </p>
-
-                <span>Explore Gallery →</span>
-
-            </a>
-
-
-            <!-- SUCCESS STORIES -->
-
-            <a href="stories.html" class="official-card">
-
-                <div class="official-card-icon">🌟</div>
-
-                <h3>Success Stories</h3>
-
-                <p>
-                    Discover inspiring stories and the
-                    growth of local businesses.
-                </p>
-
-                <span>Read Stories →</span>
-
-            </a>
-
-
-            <!-- ABOUT -->
-
-            <a href="about.html" class="official-card">
-
-                <div class="official-card-icon">🌐</div>
-
-                <h3>About VyaparSetu</h3>
-
-                <p>
-                    Learn about our mission to help
-                    local businesses go digital.
-                </p>
-
-                <span>Know More →</span>
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- BUSINESS DETAIL MODAL -->
-
-<div class="modal-overlay" id="businessModal" hidden>
-
-    <div class="business-modal">
-
-        <button
-            class="modal-close"
-            id="closeBusinessModal"
-            aria-label="Close"
-        >×</button>
-
-        <div id="businessModalContent"></div>
-
+    <div class="footer-links">
+        <h4>VyaparSetu</h4>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Official Gallery</a>
+        <a href="stories.html">Success Stories</a>
     </div>
 
 </div>
 
+<div class="container footer-bottom">
+    <p>© <span id="currentYear"></span> VyaparSetu. All rights reserved.</p>
+    <p>Helping Local Businesses Go Digital.</p>
+</div>
+```
 
-</main>
+\</footer>
 
+\<script src="script.js">\</script>
 
-<!-- FOOTER -->
-
-<footer class="site-footer">
-
-    <div class="container footer-content">
-
-        <div class="footer-brand">
-
-            <a href="index.html" class="brand">
-                <span class="brand-icon">V</span>
-                <span class="brand-name">VyaparSetu</span>
-            </a>
-
-            <p>Helping Local Businesses Go Digital.</p>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <h4>Explore</h4>
-
-            <a href="#explore">Businesses</a>
-            <a href="#categories">Categories</a>
-            <a href="business.html">Business Registration</a>
-
-        </div>
-
-
-        <div class="footer-links">
-
-            <h4>VyaparSetu</h4>
-
-            <a href="about.html">About Us</a>
-            <a href="gallery.html">Official Gallery</a>
-            <a href="stories.html">Success Stories</a>
-
-        </div>
-
-    </div>
-
-
-    <div class="container footer-bottom">
-
-        <p>© <span id="currentYear"></span> VyaparSetu. All rights reserved.</p>
-
-        <p>Helping Local Businesses Go Digital.</p>
-
-    </div>
-
-</footer>
-
-
-<script src="script.js"></script>
-
-</body>
-</html>
+\</body>
+\</html>
