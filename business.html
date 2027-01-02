@@ -223,6 +223,13 @@
     display: none !important;
 }
 
+.otp-input {
+    text-align: center;
+    font-size: 25px !important;
+    font-weight: 800;
+    letter-spacing: 10px;
+}
+
 @media(max-width:600px) {
     .form-grid {
         grid-template-columns: 1fr;
@@ -260,7 +267,6 @@
     </div>
 </header>
 
-
 <main class="portal">
 
 <div class="portal-container">
@@ -270,7 +276,6 @@
         <h1>Grow Your Business Online.</h1>
         <p>Register, manage your business and showcase your products.</p>
     </div>
-
 
     <!-- AUTHENTICATION -->
 
@@ -282,12 +287,22 @@
 
             <div class="form-group full">
                 <label>Email Address</label>
-                <input type="email" id="authEmail" placeholder="Enter your email" autocomplete="email">
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                >
             </div>
 
             <div class="form-group full">
                 <label>Password</label>
-                <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password">
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                >
             </div>
 
         </div>
@@ -304,10 +319,54 @@
 
         </div>
 
+        <!-- OTP VERIFICATION -->
+
+        <div id="otpSection" class="hidden">
+
+            <div style="margin-top:25px;padding:20px;background:#f5f7fa;border-radius:10px;">
+
+                <h2 style="margin-bottom:8px;">Verify Your Email</h2>
+
+                <p style="font-size:13px;color:#788493;margin-bottom:18px;">
+                    We've sent a six-digit verification code to your email address.
+                    Enter that code below to activate your VyaparSetu account.
+                </p>
+
+                <div class="form-group">
+
+                    <label>Six-Digit Verification Code</label>
+
+                    <input
+                        type="text"
+                        id="otpCode"
+                        class="otp-input"
+                        placeholder="000000"
+                        maxlength="6"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                    >
+
+                </div>
+
+                <div class="portal-actions">
+
+                    <button class="portal-button" id="verifyOtpButton">
+                        Verify Email
+                    </button>
+
+                    <button class="portal-button secondary" id="resendOtpButton">
+                        Resend Code
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
         <div id="authMessage" class="portal-message"></div>
 
     </section>
-
 
     <!-- DASHBOARD -->
 
@@ -333,7 +392,6 @@
             </div>
 
         </div>
-
 
         <!-- BUSINESS PROFILE -->
 
@@ -391,7 +449,12 @@
 
                     <div class="form-group full">
                         <label>Business Description *</label>
-                        <textarea id="businessDescription" required maxlength="2000" placeholder="Describe your business, products and services"></textarea>
+                        <textarea
+                            id="businessDescription"
+                            required
+                            maxlength="2000"
+                            placeholder="Describe your business, products and services"
+                        ></textarea>
                     </div>
 
                 </div>
@@ -408,7 +471,6 @@
 
         </div>
 
-
         <!-- BUSINESS GALLERY -->
 
         <div class="portal-card" id="gallerySection">
@@ -422,7 +484,12 @@
 
             <div class="form-group">
                 <label>Select Business Photographs</label>
-                <input type="file" id="businessPhotos" accept="image/jpeg,image/png,image/webp" multiple>
+                <input
+                    type="file"
+                    id="businessPhotos"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
             </div>
 
             <div class="portal-actions">
@@ -445,12 +512,11 @@
 
 </main>
 
-
 <script>
 
 const SUPABASE_URL = "https://wrjrfpncrpcbibolbwko.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
+const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg6_6Xyxgl9v";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -460,6 +526,7 @@ const db = window.supabase.createClient(
 let currentUser = null;
 let currentBusiness = null;
 let businessLocked = false;
+let pendingOtpEmail = "";
 
 
 function element(id) {
@@ -493,30 +560,63 @@ function escapeText(value) {
 
 /* AUTHENTICATION */
 
+
+/* EXISTING USER LOGIN */
+
 async function login() {
 
     const email = element("authEmail").value.trim();
     const password = element("authPassword").value;
 
     if (!email || !password) {
-        message("authMessage", "Enter your email and password.", "error");
+
+        message(
+            "authMessage",
+            "Enter your email and password.",
+            "error"
+        );
+
         return;
+
     }
 
-    const { error } = await db.auth.signInWithPassword({
-        email,
-        password
-    });
+    const button = element("loginButton");
 
-    if (error) {
-        message("authMessage", error.message, "error");
-        return;
+    button.disabled = true;
+
+    try {
+
+        const { error } = await db.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) throw error;
+
+        pendingOtpEmail = "";
+
+        element("otpSection").classList.add("hidden");
+
+        await initialiseDashboard();
+
+    } catch (error) {
+
+        message(
+            "authMessage",
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
     }
-
-    await initialiseDashboard();
 
 }
 
+
+/* NEW ACCOUNT REGISTRATION + SEND OTP */
 
 async function register() {
 
@@ -532,34 +632,226 @@ async function register() {
         );
 
         return;
+
     }
 
-    const { data, error } = await db.auth.signUp({
-        email,
-        password
-    });
+    const button = element("registerButton");
 
-    if (error) {
-        message("authMessage", error.message, "error");
-        return;
-    }
+    button.disabled = true;
 
-    if (!data.session) {
+    try {
+
+        const { data, error } = await db.auth.signUp({
+
+            email,
+            password
+
+        });
+
+        if (error) throw error;
+
+        /*
+           If email confirmation is disabled in Supabase,
+           the user may receive a session immediately.
+        */
+
+        if (data.session) {
+
+            pendingOtpEmail = "";
+
+            await initialiseDashboard();
+
+            return;
+
+        }
+
+        /*
+           Email confirmation is enabled.
+           Supabase sends an OTP using the Confirm Signup template.
+        */
+
+        pendingOtpEmail = email;
+
+        element("otpSection").classList.remove("hidden");
+
+        element("otpCode").value = "";
 
         message(
             "authMessage",
-            "Account created. Please verify your email using the confirmation link, then return here to log in.",
+            "Your account registration has started. A six-digit verification code has been sent to " + email + ". Please check your inbox and spam folder.",
             "success"
+        );
+
+        element("otpCode").focus();
+
+    } catch (error) {
+
+        message(
+            "authMessage",
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* VERIFY SIX-DIGIT OTP */
+
+async function verifyOtp() {
+
+    const email = pendingOtpEmail || element("authEmail").value.trim();
+
+    const token = element("otpCode").value.trim();
+
+    if (!email) {
+
+        message(
+            "authMessage",
+            "Please enter your registered email address.",
+            "error"
         );
 
         return;
 
     }
 
-    await initialiseDashboard();
+    if (!/^\d{6}$/.test(token)) {
+
+        message(
+            "authMessage",
+            "Please enter a valid six-digit verification code.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const button = element("verifyOtpButton");
+
+    button.disabled = true;
+
+    try {
+
+        const { data, error } = await db.auth.verifyOtp({
+
+            email: email,
+
+            token: token,
+
+            type: "signup"
+
+        });
+
+        if (error) throw error;
+
+        if (!data.session) {
+
+            throw new Error(
+                "Email verified, but your login session was not created. Please try logging in."
+            );
+
+        }
+
+        pendingOtpEmail = "";
+
+        element("otpSection").classList.add("hidden");
+
+        element("otpCode").value = "";
+
+        message(
+            "authMessage",
+            "Your email has been verified successfully!",
+            "success"
+        );
+
+        await initialiseDashboard();
+
+    } catch (error) {
+
+        message(
+            "authMessage",
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
 
 }
 
+
+/* RESEND OTP */
+
+async function resendOtp() {
+
+    const email = pendingOtpEmail || element("authEmail").value.trim();
+
+    if (!email) {
+
+        message(
+            "authMessage",
+            "Please enter your email address first.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const button = element("resendOtpButton");
+
+    button.disabled = true;
+
+    try {
+
+        const { error } = await db.auth.resend({
+
+            type: "signup",
+
+            email: email
+
+        });
+
+        if (error) throw error;
+
+        pendingOtpEmail = email;
+
+        message(
+            "authMessage",
+            "A new verification code has been sent to " + email + ". Please check your inbox.",
+            "success"
+        );
+
+        element("otpCode").value = "";
+
+    } catch (error) {
+
+        message(
+            "authMessage",
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* LOGOUT */
 
 async function logout() {
 
@@ -567,12 +859,21 @@ async function logout() {
 
     currentUser = null;
     currentBusiness = null;
+    pendingOtpEmail = "";
 
     element("dashboardSection").classList.add("hidden");
+
     element("authSection").classList.remove("hidden");
+
+    element("otpSection").classList.add("hidden");
+
+    element("authPassword").value = "";
+    element("otpCode").value = "";
 
 }
 
+
+/* INITIALISE DASHBOARD */
 
 async function initialiseDashboard() {
 
@@ -583,6 +884,7 @@ async function initialiseDashboard() {
     currentUser = data.user;
 
     element("authSection").classList.add("hidden");
+
     element("dashboardSection").classList.remove("hidden");
 
     element("loggedEmail").textContent = currentUser.email;
@@ -871,6 +1173,7 @@ async function loadPhotos() {
         controls.appendChild(deleteButton);
 
         item.appendChild(image);
+
         item.appendChild(controls);
 
         grid.appendChild(item);
@@ -1100,7 +1403,21 @@ element("loginButton").addEventListener("click", login);
 
 element("registerButton").addEventListener("click", register);
 
+element("verifyOtpButton").addEventListener("click", verifyOtp);
+
+element("resendOtpButton").addEventListener("click", resendOtp);
+
 element("logoutButton").addEventListener("click", logout);
+
+
+/* ALLOW ONLY NUMBERS IN OTP INPUT */
+
+element("otpCode").addEventListener("input", () => {
+
+    element("otpCode").value =
+        element("otpCode").value.replace(/\D/g, "").slice(0, 6);
+
+});
 
 
 /* RESTORE EXISTING LOGIN */
@@ -1110,7 +1427,9 @@ element("logoutButton").addEventListener("click", logout);
     const { data } = await db.auth.getSession();
 
     if (data.session) {
+
         await initialiseDashboard();
+
     }
 
 })();
