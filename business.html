@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Portal | VyaparSetu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #172033;
+}
+
+header {
+  background: #101d38;
+  color: white;
+  padding: 22px 8%;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 480px;
+  margin: 55px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px #00000010;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 7px;
+  background: #e97832;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.switch {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.switch a {
+  color: #e97832;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>VYAPARSETU</header>
+
+<main>
+
+<section id="register">
+<h2>Register Your Business</h2>
+<p>Join VyaparSetu and grow your local business.</p>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input id="fullName" required>
+
+<label>Business Name</label>
+<input id="businessName" required>
+
+<label>Mobile Number</label>
+<input id="mobile" type="tel" required>
+
+<label>Email Address</label>
+<input id="regEmail" type="email" required>
+
+<label>Password</label>
+<input id="regPassword" type="password" minlength="8" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<div class="switch">
+Already registered? <a onclick="showLogin()">Login</a>
+</div>
+</section>
+
+<section id="login" class="hidden">
+
+<h2>Business Owner Login</h2>
+
+<form id="loginForm">
+
+<label>Email Address</label>
+<input id="loginEmail" type="email" required>
+
+<label>Password</label>
+<input id="loginPassword" type="password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="switch">
+New here? <a onclick="showRegister()">Register</a>
+</div>
+
+</section>
+
+<p id="message"></p>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://wrjrfpncrpcbibolbwko.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+
+function showLogin() {
+document.getElementById("register").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+message.textContent = "";
+}
+
+function showRegister() {
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.remove("hidden");
+message.textContent = "";
+}
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+message.textContent = "Creating account...";
+
+const fullName = document.getElementById("fullName").value.trim();
+const businessName = document.getElementById("businessName").value.trim();
+const mobile = document.getElementById("mobile").value.trim();
+const email = document.getElementById("regEmail").value.trim();
+const password = document.getElementById("regPassword").value;
+
+const { data, error } = await db.auth.signUp({
+email,
+password,
+options: {
+data: {
+full_name: fullName,
+business_name: businessName,
+mobile: mobile,
+account_type: "business_owner"
+}
+}
+});
+
+if (error) {
+message.textContent = error.message;
+return;
+}
+
+message.textContent = data.session
+? "Account created successfully!"
+: "Please check your email to verify your account.";
+
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+message.textContent = "Signing in...";
+
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+
+const { data, error } = await db.auth.signInWithPassword({
+email,
+password
+});
+
+if (error) {
+message.textContent = error.message;
+return;
+}
+
+message.textContent = "Login successful! Dashboard integration is next.";
+
+});
+</script>
+
+</body>
+</html>
