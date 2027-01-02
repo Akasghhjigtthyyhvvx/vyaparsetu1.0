@@ -3,641 +3,1117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Portal | VyaparSetu</title>
+<meta name="theme-color" content="#10243a">
+
+<title>Business Owner Portal | VyaparSetu</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #172033;
+.portal {
+    min-height: 100vh;
+    background: #f5f7fa;
+    padding: 55px 0;
 }
 
-header {
-  background: #101d38;
-  color: white;
-  padding: 22px 8%;
-  font-size: 23px;
-  font-weight: bold;
+.portal-container {
+    width: min(850px, 92%);
+    margin: auto;
 }
 
-main {
-  max-width: 600px;
-  margin: 45px auto;
-  padding: 30px;
-  background: white;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px #00000010;
+.portal-heading {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-h2 { margin-top: 0; }
-
-label {
-  display: block;
-  margin-top: 17px;
-  font-weight: bold;
-  font-size: 14px;
+.portal-heading h1 {
+    color: #10243a;
+    font-size: 34px;
 }
 
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin-top: 7px;
-  border: 1px solid #ddd;
-  border-radius: 7px;
-  font: inherit;
+.portal-heading p {
+    color: #788493;
+    margin-top: 8px;
 }
 
-textarea {
-  min-height: 90px;
-  resize: vertical;
+.portal-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #e9edf1;
+    margin-bottom: 22px;
 }
 
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 22px;
-  border: none;
-  border-radius: 7px;
-  background: #e97832;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+.portal-card h2 {
+    color: #10243a;
+    font-size: 21px;
+    margin-bottom: 20px;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
 }
 
-.switch {
-  margin-top: 20px;
-  text-align: center;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
-.switch a {
-  color: #e97832;
-  cursor: pointer;
+.form-group.full {
+    grid-column: 1 / -1;
 }
 
-.hidden { display: none; }
-
-#message {
-  overflow-wrap: anywhere;
-  line-height: 1.5;
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #344255;
 }
 
-.status {
-  padding: 15px;
-  background: #fff5e9;
-  border-radius: 8px;
-  margin: 20px 0;
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe5eb;
+    border-radius: 7px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    background: white;
 }
 
-.logout {
-  background: #101d38;
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #f28b35;
 }
 
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.portal-button {
+    border: none;
+    background: #f28b35;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.portal-button:hover {
+    background: #df7420;
+}
+
+.portal-button.secondary {
+    background: #10243a;
+}
+
+.portal-button.danger {
+    background: #b83232;
+}
+
+.portal-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.portal-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.portal-message {
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 15px;
+    display: none;
+    white-space: pre-wrap;
+}
+
+.portal-message.success {
+    display: block;
+    background: #e8f7ed;
+    color: #176b3b;
+}
+
+.portal-message.error {
+    display: block;
+    background: #fff0f0;
+    color: #a52b2b;
+}
+
+.portal-message.info {
+    display: block;
+    background: #edf4ff;
+    color: #24518b;
+}
+
+.portal-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff2df;
+    color: #a45c12;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.photo-item {
+    border: 1px solid #e9edf1;
+    border-radius: 9px;
+    overflow: hidden;
+    background: white;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+}
+
+.photo-item div {
+    padding: 10px;
+}
+
+.photo-item button {
+    border: none;
+    padding: 7px 9px;
+    margin: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    background: #edf1f5;
+    color: #10243a;
+}
+
+.photo-item button.delete-photo {
+    color: #b83232;
+}
+
+.photo-item .cover-label {
+    display: block;
+    color: #23845b;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .portal-card {
+        padding: 20px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portal-heading h1 {
+        font-size: 27px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<header>VYAPARSETU</header>
+<header class="site-header">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">V</span>
+            <span class="brand-name">VyaparSetu</span>
+        </a>
 
-<main>
+        <a href="index.html" class="outline-button">Visit Marketplace</a>
+    </div>
+</header>
 
-<!-- REGISTRATION -->
 
-<section id="register">
+<main class="portal">
 
-<h2>Register Your Business</h2>
+<div class="portal-container">
 
-<p>Join VyaparSetu and grow your local business.</p>
+    <div class="portal-heading">
+        <span class="eyebrow">BUSINESS OWNER PORTAL</span>
+        <h1>Grow Your Business Online.</h1>
+        <p>Register, manage your business and showcase your products.</p>
+    </div>
 
-<form id="registerForm">
 
-<label>Full Name</label>
-<input id="fullName" required>
+    <!-- AUTHENTICATION -->
 
-<label>Business Name</label>
-<input id="businessName" required>
+    <section class="portal-card" id="authSection">
 
-<label>Mobile Number</label>
-<input id="mobile" type="tel" required>
+        <h2>Business Owner Account</h2>
 
-<label>Email Address</label>
-<input id="regEmail" type="email" required>
+        <div class="form-grid">
 
-<label>Password</label>
-<input id="regPassword" type="password" minlength="8" required>
+            <div class="form-group full">
+                <label>Email Address</label>
+                <input type="email" id="authEmail" placeholder="Enter your email" autocomplete="email">
+            </div>
 
-<button type="submit">Create Account</button>
+            <div class="form-group full">
+                <label>Password</label>
+                <input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password">
+            </div>
 
-</form>
+        </div>
 
-<div class="switch">
-Already registered? <a onclick="showLogin()">Login</a>
+        <div class="portal-actions">
+
+            <button class="portal-button" id="loginButton">
+                Login
+            </button>
+
+            <button class="portal-button secondary" id="registerButton">
+                Create Account
+            </button>
+
+        </div>
+
+        <div id="authMessage" class="portal-message"></div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboardSection" class="hidden">
+
+        <div class="portal-card">
+
+            <h2>Welcome to Your Dashboard</h2>
+
+            <p id="loggedEmail" style="color:#788493;font-size:13px;"></p>
+
+            <div style="margin-top:18px;">
+                Business Status:
+                <span class="portal-status" id="businessStatus">Not Registered</span>
+            </div>
+
+            <div id="dashboardMessage" class="portal-message"></div>
+
+            <div class="portal-actions">
+                <button class="portal-button secondary" id="logoutButton">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- BUSINESS PROFILE -->
+
+        <div class="portal-card">
+
+            <h2>Business Information</h2>
+
+            <form id="businessForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label>Business Name *</label>
+                        <input type="text" id="businessName" required maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Category *</label>
+                        <select id="businessCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Food & Restaurants">Food & Restaurants</option>
+                            <option value="Medical">Medical Store</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Repair Services">Repair Services</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Phone *</label>
+                        <input type="tel" id="businessPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" id="businessWhatsapp">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Business Email</label>
+                        <input type="email" id="businessEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Website</label>
+                        <input type="url" id="businessWebsite" placeholder="https://">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Complete Business Address *</label>
+                        <textarea id="businessAddress" required></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Business Description *</label>
+                        <textarea id="businessDescription" required maxlength="2000" placeholder="Describe your business, products and services"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="portal-actions">
+
+                    <button type="submit" class="portal-button" id="saveBusinessButton">
+                        Save Business Information
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- BUSINESS GALLERY -->
+
+        <div class="portal-card" id="gallerySection">
+
+            <h2>Business Photo Gallery</h2>
+
+            <p style="color:#788493;font-size:13px;margin-bottom:20px;">
+                Upload photographs of your shop, products and services.
+                Maximum 5 MB per image. JPEG, PNG and WebP supported.
+            </p>
+
+            <div class="form-group">
+                <label>Select Business Photographs</label>
+                <input type="file" id="businessPhotos" accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
+
+            <div class="portal-actions">
+
+                <button class="portal-button" id="uploadPhotosButton">
+                    Upload Photos
+                </button>
+
+            </div>
+
+            <div id="galleryMessage" class="portal-message"></div>
+
+            <div id="photoGrid" class="photo-grid"></div>
+
+        </div>
+
+    </section>
+
 </div>
-
-</section>
-
-
-<!-- LOGIN -->
-
-<section id="login" class="hidden">
-
-<h2>Business Owner Login</h2>
-
-<form id="loginForm">
-
-<label>Email Address</label>
-<input id="loginEmail" type="email" required>
-
-<label>Password</label>
-<input id="loginPassword" type="password" required>
-
-<button type="submit">Login</button>
-
-</form>
-
-<div class="switch">
-New here? <a onclick="showRegister()">Register</a>
-</div>
-
-</section>
-
-
-<!-- BUSINESS DASHBOARD -->
-
-<section id="dashboard" class="hidden">
-
-<h2>Business Owner Dashboard</h2>
-
-<p id="welcome"></p>
-
-<div class="status" id="statusBox">
-Your business status will appear here.
-</div>
-
-<form id="businessForm">
-
-<h3>Business Information</h3>
-
-<label>Business Name</label>
-<input id="profileBusinessName" required>
-
-<label>Category</label>
-<select id="category" required>
-<option value="">Select category</option>
-<option>Food & Restaurant</option>
-<option>Grocery & Retail</option>
-<option>Electronics</option>
-<option>Medical & Pharmacy</option>
-<option>Repair & Services</option>
-<option>Clothing & Fashion</option>
-<option>Education</option>
-<option>Other</option>
-</select>
-
-<label>Business Description</label>
-<textarea id="description"
-placeholder="Tell customers about your business"></textarea>
-
-<label>Business Address</label>
-<textarea id="address" required></textarea>
-
-<label>Business Phone</label>
-<input id="phone" type="tel" required>
-
-<label>WhatsApp Number</label>
-<input id="whatsapp" type="tel">
-
-<label>Business Email</label>
-<input id="contactEmail" type="email">
-
-<label>Website</label>
-<input id="website" type="url"
-placeholder="https://example.com">
-
-<button type="submit" id="saveButton">
-Submit Business for Approval
-</button>
-
-</form>
-
-<button class="logout" onclick="logout()">
-Logout
-</button>
-
-</section>
-
-
-<p id="message"></p>
 
 </main>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 
-const SUPABASE_URL =
-"https://wrjrfpncrpcbibolbwko.supabase.co";
+const SUPABASE_URL = "https://wrjrfpncrpcbibolbwko.supabase.co";
 
-const SUPABASE_KEY =
-"sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
+const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
 
 const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
-const message = document.getElementById("message");
+let currentUser = null;
+let currentBusiness = null;
+let businessLocked = false;
 
-function showSection(section) {
 
-["register", "login", "dashboard"].forEach(id => {
-document.getElementById(id).classList.add("hidden");
-});
-
-document.getElementById(section).classList.remove("hidden");
-
-message.textContent = "";
-
-}
-
-function showLogin() {
-showSection("login");
-}
-
-function showRegister() {
-showSection("register");
+function element(id) {
+    return document.getElementById(id);
 }
 
 
-// REGISTER ACCOUNT
+function message(id, text, type = "info") {
 
-document.getElementById("registerForm")
-.addEventListener("submit", async function(e) {
+    const box = element(id);
 
-e.preventDefault();
+    box.textContent = text;
 
-const button = this.querySelector("button");
-button.disabled = true;
-
-message.textContent = "Creating account...";
-
-const fullName =
-document.getElementById("fullName").value.trim();
-
-const businessName =
-document.getElementById("businessName").value.trim();
-
-const mobile =
-document.getElementById("mobile").value.trim();
-
-const email =
-document.getElementById("regEmail").value.trim();
-
-const password =
-document.getElementById("regPassword").value;
-
-try {
-
-const { data, error } = await db.auth.signUp({
-
-email,
-password,
-
-options: {
-
-data: {
-full_name: fullName,
-business_name: businessName,
-mobile: mobile,
-account_type: "business_owner"
-}
-
-}
-
-});
-
-if (error) throw error;
-
-if (data.session) {
-
-message.textContent = "Account created successfully.";
-
-await loadDashboard(data.session.user);
-
-} else {
-
-message.textContent =
-"Account created! Please verify your email, then return here and log in.";
-
-showLogin();
-
-}
-
-} catch(error) {
-
-message.textContent = error.message;
-
-} finally {
-
-button.disabled = false;
-
-}
-
-});
-
-
-// LOGIN
-
-document.getElementById("loginForm")
-.addEventListener("submit", async function(e) {
-
-e.preventDefault();
-
-const button = this.querySelector("button");
-button.disabled = true;
-
-message.textContent = "Signing in...";
-
-try {
-
-const email =
-document.getElementById("loginEmail").value.trim();
-
-const password =
-document.getElementById("loginPassword").value;
-
-const { data, error } =
-await db.auth.signInWithPassword({
-email,
-password
-});
-
-if (error) throw error;
-
-await loadDashboard(data.user);
-
-} catch(error) {
-
-message.textContent = error.message;
-
-} finally {
-
-button.disabled = false;
-
-}
-
-});
-
-
-// LOAD OWNER DASHBOARD
-
-async function loadDashboard(user) {
-
-showSection("dashboard");
-
-document.getElementById("welcome").textContent =
-"Welcome, " +
-(user.user_metadata.full_name || user.email);
-
-message.textContent = "Loading your business details...";
-
-const { data, error } = await db
-.from("businesses")
-.select("*")
-.eq("owner_id", user.id)
-.order("created_at", { ascending: false })
-.limit(1)
-.maybeSingle();
-
-if (error) {
-
-message.textContent = error.message;
-return;
-
-}
-
-if (!data) {
-
-document.getElementById("statusBox").textContent =
-"Your business profile has not been submitted yet.";
-
-document.getElementById("saveButton").textContent =
-"Submit Business for Approval";
-
-message.textContent = "";
-
-return;
+    box.className = "portal-message " + type;
 
 }
 
 
-// Display existing information
+function escapeText(value) {
 
-document.getElementById("profileBusinessName").value =
-data.business_name || "";
-
-document.getElementById("category").value =
-data.category || "";
-
-document.getElementById("description").value =
-data.description || "";
-
-document.getElementById("address").value =
-data.address || "";
-
-document.getElementById("phone").value =
-data.phone || "";
-
-document.getElementById("whatsapp").value =
-data.whatsapp || "";
-
-document.getElementById("contactEmail").value =
-data.contact_email || "";
-
-document.getElementById("website").value =
-data.website || "";
-
-
-document.getElementById("statusBox").textContent =
-"Business approval status: " + data.approval_status.toUpperCase();
-
-
-// Approved profiles are temporarily locked.
-// Editing them requires a separate admin-controlled workflow.
-
-if (data.approval_status === "approved") {
-
-document.querySelectorAll("#businessForm input, #businessForm textarea, #businessForm select")
-.forEach(field => field.disabled = true);
-
-document.getElementById("saveButton").disabled = true;
-
-document.getElementById("saveButton").textContent =
-"Business Approved";
-
-}
-
-message.textContent = "";
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
 
 }
 
 
-// SAVE BUSINESS PROFILE
+/* AUTHENTICATION */
 
-document.getElementById("businessForm")
-.addEventListener("submit", async function(e) {
+async function login() {
 
-e.preventDefault();
+    const email = element("authEmail").value.trim();
+    const password = element("authPassword").value;
 
-const button = document.getElementById("saveButton");
+    if (!email || !password) {
+        message("authMessage", "Enter your email and password.", "error");
+        return;
+    }
 
-button.disabled = true;
+    const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+    });
 
-message.textContent = "Submitting business details...";
+    if (error) {
+        message("authMessage", error.message, "error");
+        return;
+    }
 
-try {
-
-const { data: authData, error: authError } =
-await db.auth.getUser();
-
-if (authError || !authData.user) {
-throw new Error("Please log in again.");
-}
-
-const user = authData.user;
-
-
-// Check whether business already exists
-
-const { data: existing, error: fetchError } = await db
-.from("businesses")
-.select("id, approval_status")
-.eq("owner_id", user.id)
-.order("created_at", { ascending: false })
-.limit(1)
-.maybeSingle();
-
-if (fetchError) throw fetchError;
-
-if (existing?.approval_status === "approved") {
-throw new Error("Your business is already approved.");
-}
-
-
-const businessData = {
-
-business_name:
-document.getElementById("profileBusinessName").value.trim(),
-
-category:
-document.getElementById("category").value,
-
-description:
-document.getElementById("description").value.trim(),
-
-address:
-document.getElementById("address").value.trim(),
-
-phone:
-document.getElementById("phone").value.trim(),
-
-whatsapp:
-document.getElementById("whatsapp").value.trim(),
-
-contact_email:
-document.getElementById("contactEmail").value.trim(),
-
-website:
-document.getElementById("website").value.trim()
-
-};
-
-
-let result;
-
-if (existing) {
-
-result = await db
-.from("businesses")
-.update(businessData)
-.eq("id", existing.id);
-
-} else {
-
-result = await db
-.from("businesses")
-.insert({
-
-...businessData,
-owner_id: user.id,
-is_published: false,
-approval_status: "pending"
-
-});
+    await initialiseDashboard();
 
 }
 
-if (result.error) throw result.error;
 
-document.getElementById("statusBox").textContent =
-"Your business has been submitted for admin approval.";
+async function register() {
 
-message.textContent =
-"Successfully submitted! Your listing is waiting for approval.";
+    const email = element("authEmail").value.trim();
+    const password = element("authPassword").value;
 
-} catch(error) {
+    if (!email || password.length < 8) {
 
-message.textContent = error.message;
+        message(
+            "authMessage",
+            "Enter a valid email and a password of at least 8 characters.",
+            "error"
+        );
 
-} finally {
+        return;
+    }
 
-button.disabled = false;
+    const { data, error } = await db.auth.signUp({
+        email,
+        password
+    });
+
+    if (error) {
+        message("authMessage", error.message, "error");
+        return;
+    }
+
+    if (!data.session) {
+
+        message(
+            "authMessage",
+            "Account created. Please verify your email using the confirmation link, then return here to log in.",
+            "success"
+        );
+
+        return;
+
+    }
+
+    await initialiseDashboard();
 
 }
 
-});
-
-
-// LOGOUT
 
 async function logout() {
 
-const { error } = await db.auth.signOut();
+    await db.auth.signOut();
 
-if (error) {
-message.textContent = error.message;
-return;
-}
+    currentUser = null;
+    currentBusiness = null;
 
-showLogin();
-
-message.textContent = "You have logged out successfully.";
+    element("dashboardSection").classList.add("hidden");
+    element("authSection").classList.remove("hidden");
 
 }
 
 
-// CHECK EXISTING SESSION
+async function initialiseDashboard() {
 
-async function checkSession() {
+    const { data, error } = await db.auth.getUser();
 
-const { data } = await db.auth.getSession();
+    if (error || !data.user) return;
 
-if (data.session) {
-await loadDashboard(data.session.user);
+    currentUser = data.user;
+
+    element("authSection").classList.add("hidden");
+    element("dashboardSection").classList.remove("hidden");
+
+    element("loggedEmail").textContent = currentUser.email;
+
+    await loadBusiness();
+
 }
 
+
+/* BUSINESS DATA */
+
+async function loadBusiness() {
+
+    const { data, error } = await db
+        .from("businesses")
+        .select("*")
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+    if (error) {
+
+        message("dashboardMessage", error.message, "error");
+
+        return;
+
+    }
+
+    currentBusiness = data?.[0] || null;
+
+    if (!currentBusiness) {
+
+        element("businessStatus").textContent = "Not Registered";
+
+        businessLocked = false;
+
+        setFormLocked(false);
+
+        return;
+
+    }
+
+    fillBusinessForm(currentBusiness);
+
+    const status = currentBusiness.approval_status || "pending";
+
+    element("businessStatus").textContent =
+        status.charAt(0).toUpperCase() + status.slice(1);
+
+    businessLocked =
+        status === "approved" ||
+        status === "pending";
+
+    setFormLocked(businessLocked);
+
+    if (status === "approved") {
+
+        message(
+            "dashboardMessage",
+            "Your business is approved and visible on the marketplace. Contact the VyaparSetu team if you need to change approved business information.",
+            "success"
+        );
+
+    } else if (status === "pending") {
+
+        message(
+            "dashboardMessage",
+            "Your business is awaiting admin approval. You can manage its gallery while approval is pending.",
+            "info"
+        );
+
+    } else {
+
+        message(
+            "dashboardMessage",
+            "Your previous submission was rejected. Please review and update your information before resubmitting.",
+            "error"
+        );
+
+    }
+
+    await loadPhotos();
+
 }
 
-checkSession();
+
+function fillBusinessForm(business) {
+
+    element("businessName").value = business.business_name || "";
+    element("businessCategory").value = business.category || "";
+    element("businessPhone").value = business.phone || "";
+    element("businessWhatsapp").value = business.whatsapp || "";
+    element("businessEmail").value = business.contact_email || "";
+    element("businessWebsite").value = business.website || "";
+    element("businessAddress").value = business.address || "";
+    element("businessDescription").value = business.description || "";
+
+}
+
+
+function setFormLocked(locked) {
+
+    [
+        "businessName",
+        "businessCategory",
+        "businessPhone",
+        "businessWhatsapp",
+        "businessEmail",
+        "businessWebsite",
+        "businessAddress",
+        "businessDescription"
+    ].forEach(id => {
+
+        element(id).disabled = locked;
+
+    });
+
+    element("saveBusinessButton").disabled = locked;
+
+}
+
+
+/* SAVE BUSINESS */
+
+element("businessForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    if (businessLocked) {
+
+        message(
+            "dashboardMessage",
+            "This business profile cannot currently be edited.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const businessData = {
+
+        business_name: element("businessName").value.trim(),
+
+        category: element("businessCategory").value,
+
+        phone: element("businessPhone").value.trim(),
+
+        whatsapp: element("businessWhatsapp").value.trim(),
+
+        contact_email: element("businessEmail").value.trim() || null,
+
+        website: element("businessWebsite").value.trim() || null,
+
+        address: element("businessAddress").value.trim(),
+
+        description: element("businessDescription").value.trim()
+
+    };
+
+    const button = element("saveBusinessButton");
+
+    button.disabled = true;
+
+    try {
+
+        let result;
+
+        if (currentBusiness) {
+
+            result = await db
+                .from("businesses")
+                .update(businessData)
+                .eq("id", currentBusiness.id)
+                .eq("owner_id", currentUser.id)
+                .select()
+                .single();
+
+        } else {
+
+            result = await db
+                .from("businesses")
+                .insert({
+                    ...businessData,
+                    owner_id: currentUser.id
+                })
+                .select()
+                .single();
+
+        }
+
+        if (result.error) throw result.error;
+
+        message(
+            "dashboardMessage",
+            "Business information saved successfully. It will be reviewed by the VyaparSetu administration team.",
+            "success"
+        );
+
+        await loadBusiness();
+
+    } catch (error) {
+
+        message(
+            "dashboardMessage",
+            error.message,
+            "error"
+        );
+
+    } finally {
+
+        button.disabled = businessLocked;
+
+    }
+
+});
+
+
+/* BUSINESS PHOTOS */
+
+async function loadPhotos() {
+
+    if (!currentBusiness) return;
+
+    const { data, error } = await db
+        .from("business_photos")
+        .select("*")
+        .eq("business_id", currentBusiness.id)
+        .order("display_order", { ascending: true });
+
+    if (error) {
+
+        message("galleryMessage", error.message, "error");
+
+        return;
+
+    }
+
+    const grid = element("photoGrid");
+
+    grid.innerHTML = "";
+
+    (data || []).forEach(photo => {
+
+        const item = document.createElement("div");
+
+        item.className = "photo-item";
+
+        const image = document.createElement("img");
+
+        image.src = photo.image_url;
+        image.alt = photo.caption || "Business photograph";
+
+        const controls = document.createElement("div");
+
+        if (photo.is_cover) {
+
+            const label = document.createElement("span");
+
+            label.className = "cover-label";
+            label.textContent = "★ Cover Photo";
+
+            controls.appendChild(label);
+
+        } else {
+
+            const coverButton = document.createElement("button");
+
+            coverButton.textContent = "Set Cover";
+
+            coverButton.onclick = () => setCover(photo);
+
+            controls.appendChild(coverButton);
+
+        }
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-photo";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = () => deletePhoto(photo);
+
+        controls.appendChild(deleteButton);
+
+        item.appendChild(image);
+        item.appendChild(controls);
+
+        grid.appendChild(item);
+
+    });
+
+}
+
+
+/* UPLOAD PHOTOS */
+
+element("uploadPhotosButton").addEventListener("click", async () => {
+
+    if (!currentBusiness || !currentUser) {
+
+        message(
+            "galleryMessage",
+            "Save your business information before uploading photographs.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (currentBusiness.approval_status !== "pending") {
+
+        message(
+            "galleryMessage",
+            "Photo uploads are available while your business is pending approval.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const files = Array.from(element("businessPhotos").files || []);
+
+    if (!files.length) {
+
+        message("galleryMessage", "Select at least one photograph.", "error");
+
+        return;
+
+    }
+
+    const button = element("uploadPhotosButton");
+
+    button.disabled = true;
+
+    let uploaded = 0;
+
+    try {
+
+        for (const file of files) {
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                throw new Error("Only JPEG, PNG and WebP images are allowed.");
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                throw new Error("Each image must be 5 MB or smaller.");
+            }
+
+            const safeName = file.name
+                .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+            const filePath =
+                `businesses/${currentUser.id}/${currentBusiness.id}/${Date.now()}_${crypto.randomUUID()}_${safeName}`;
+
+            const { error: uploadError } = await db.storage
+                .from("vyaparsetu-media")
+                .upload(filePath, file, {
+                    contentType: file.type,
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+
+            const { data: publicData } = db.storage
+                .from("vyaparsetu-media")
+                .getPublicUrl(filePath);
+
+            const { error: insertError } = await db
+                .from("business_photos")
+                .insert({
+                    business_id: currentBusiness.id,
+                    owner_id: currentUser.id,
+                    image_url: publicData.publicUrl,
+                    storage_path: filePath,
+                    caption: safeName
+                });
+
+            if (insertError) {
+
+                await db.storage
+                    .from("vyaparsetu-media")
+                    .remove([filePath]);
+
+                throw insertError;
+
+            }
+
+            uploaded++;
+
+        }
+
+        element("businessPhotos").value = "";
+
+        message(
+            "galleryMessage",
+            `${uploaded} photograph(s) uploaded successfully.`,
+            "success"
+        );
+
+        await loadPhotos();
+
+    } catch (error) {
+
+        message(
+            "galleryMessage",
+            `Upload stopped: ${error.message}. ${uploaded} photo(s) uploaded successfully.`,
+            "error"
+        );
+
+        await loadPhotos();
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+
+/* SET COVER PHOTO */
+
+async function setCover(photo) {
+
+    if (!currentBusiness || currentBusiness.approval_status !== "pending") return;
+
+    const { data: existing, error: readError } = await db
+        .from("business_photos")
+        .select("id")
+        .eq("business_id", currentBusiness.id);
+
+    if (readError) {
+
+        message("galleryMessage", readError.message, "error");
+
+        return;
+
+    }
+
+    const { error: updateError } = await db
+        .from("business_photos")
+        .update({ is_cover: false })
+        .eq("business_id", currentBusiness.id);
+
+    if (updateError) {
+
+        message("galleryMessage", updateError.message, "error");
+
+        return;
+
+    }
+
+    const { error } = await db
+        .from("business_photos")
+        .update({ is_cover: true })
+        .eq("id", photo.id)
+        .eq("business_id", currentBusiness.id);
+
+    if (error) {
+
+        message("galleryMessage", error.message, "error");
+
+        return;
+
+    }
+
+    message("galleryMessage", "Cover photo updated.", "success");
+
+    await loadPhotos();
+
+}
+
+
+/* DELETE PHOTO */
+
+async function deletePhoto(photo) {
+
+    if (!currentBusiness || currentBusiness.approval_status !== "pending") return;
+
+    if (!confirm("Delete this business photograph?")) return;
+
+    const { error } = await db
+        .from("business_photos")
+        .delete()
+        .eq("id", photo.id)
+        .eq("business_id", currentBusiness.id);
+
+    if (error) {
+
+        message("galleryMessage", error.message, "error");
+
+        return;
+
+    }
+
+    await db.storage
+        .from("vyaparsetu-media")
+        .remove([photo.storage_path]);
+
+    message("galleryMessage", "Photograph deleted.", "success");
+
+    await loadPhotos();
+
+}
+
+
+/* BUTTON EVENTS */
+
+element("loginButton").addEventListener("click", login);
+
+element("registerButton").addEventListener("click", register);
+
+element("logoutButton").addEventListener("click", logout);
+
+
+/* RESTORE EXISTING LOGIN */
+
+(async function restoreSession() {
+
+    const { data } = await db.auth.getSession();
+
+    if (data.session) {
+        await initialiseDashboard();
+    }
+
+})();
 
 </script>
 
