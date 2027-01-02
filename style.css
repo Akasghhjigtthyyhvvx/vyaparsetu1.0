@@ -1236,3 +1236,214 @@ textarea:focus-visible {
     }
 
 }
+/* =========================================
+   VYAPARSETU V2 — CUSTOMER MARKETPLACE
+========================================= */
+
+/* Ensure closed modals stay hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Customer navigation */
+#customerAccountButton,
+#openCartButton {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#cartCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    margin-left: 3px;
+    border-radius: 50px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Near Me */
+#nearMeButton {
+    margin-top: 22px;
+    cursor: pointer;
+}
+
+#locationMessage {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Customer modal content */
+.customer-account-content,
+.cart-content,
+.checkout-content,
+.customer-profile-content {
+    width: 100%;
+}
+
+.customer-account-content h2,
+.cart-content h2,
+.checkout-content h2,
+.customer-profile-content h2 {
+    margin: 10px 0;
+    color: var(--navy);
+}
+
+.customer-account-content > p,
+.cart-content > p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Forms */
+.customer-account-content form,
+.checkout-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.customer-account-content label,
+.checkout-content label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 5px;
+}
+
+.customer-account-content input,
+.checkout-content input,
+.checkout-content textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce2e8;
+    border-radius: 9px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.customer-account-content input:focus,
+.checkout-content input:focus,
+.checkout-content textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242, 139, 53, 0.12);
+}
+
+.customer-account-content button,
+.checkout-content button,
+.cart-content button,
+.customer-profile-content button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#customerAuthSwitch {
+    margin-top: 15px;
+}
+
+/* Payment information */
+.payment-method-box {
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #f2d5b9;
+    border-radius: 10px;
+    background: #fff8f0;
+}
+
+.payment-method-box strong {
+    color: var(--navy);
+}
+
+.payment-method-box p {
+    margin: 8px 0 4px;
+    font-weight: 700;
+    color: var(--orange-dark);
+}
+
+.payment-method-box small {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Cart */
+#cartItems {
+    margin: 20px 0;
+}
+
+#cartItems > p {
+    color: var(--muted);
+}
+
+#cartSummary {
+    padding: 15px 0;
+    margin-bottom: 15px;
+    border-top: 1px solid #e8edf1;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+#checkoutButton {
+    width: 100%;
+}
+
+/* Account */
+#customerProfileDetails {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    background: var(--cream);
+}
+
+#customerOrderHistory {
+    margin: 15px 0;
+}
+
+#customerOrderHistory > p {
+    color: var(--muted);
+}
+
+/* Messages */
+#customerAuthMessage,
+#checkoutMessage {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Mobile adjustments */
+@media (max-width: 800px) {
+    .main-nav #customerAccountButton,
+    .main-nav #openCartButton {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #nearMeButton {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .business-modal {
+        width: calc(100% - 24px);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .customer-account-content input,
+    .checkout-content input,
+    .checkout-content textarea {
+        font-size: 16px;
+    }
+}
