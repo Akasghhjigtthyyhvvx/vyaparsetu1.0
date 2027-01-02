@@ -5,285 +5,899 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VyaparSetu | Admin Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:#e97832;color:white;font-weight:600}
-input,textarea,select{width:100%;padding:11px;border:1px solid #d7dce5;border-radius:7px;margin:6px 0 13px;background:white}
-textarea{min-height:85px}
-.login{max-width:390px;margin:12vh auto;background:white;padding:28px;border-radius:15px;box-shadow:0 8px 35px #17203318}
-.login h2{margin-top:0}
-#app{display:none}
-header{background:#101d38;color:white;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header strong{font-size:20px}
-.layout{display:flex;min-height:calc(100vh - 60px)}
-nav{width:215px;background:#172744;padding:18px 12px}
-nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#e6ebf5}
-nav button.active,nav button:hover{background:#314667}
-main{padding:25px;width:100%;min-width:0}
-.card{background:white;border-radius:12px;padding:19px;margin-bottom:17px;box-shadow:0 3px 15px #1720330c}
-h2{margin-top:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
-.stat{background:white;padding:18px;border-radius:11px}
-.stat strong{font-size:25px;display:block;margin-top:8px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;border-bottom:1px solid #e6e9ef;padding:11px;vertical-align:top}
-.tablewrap{overflow-x:auto}
-.small{font-size:13px;color:#667085}
-.danger{background:#c63d43}
-.secondary{background:#53647c}
-#message{margin:12px 0;color:#b33}
-@media(max-width:650px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:8px}nav button{white-space:nowrap;width:auto}main{padding:13px}header{padding:13px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#14243b;
+  --orange:#f28b35;
+  --cream:#f7f8fa;
+  --text:#263449;
+  --muted:#718096;
+  --border:#e4e9ef;
+  --green:#16845b;
+  --red:#c74747;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+
+button,input,textarea,select { font:inherit; }
+
+button { cursor:pointer; }
+
+.hidden { display:none !important; }
+
+.login-wrap {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.login-card {
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 12px 40px #14243b12;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:800;
+  color:var(--navy);
+}
+
+.logo span { color:var(--orange); }
+
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  background:white;
+  color:var(--text);
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--orange);
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+.field { margin-top:16px; }
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.primary {
+  background:var(--orange);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+.secondary {
+  background:#edf1f5;
+  color:var(--navy);
+  border:0;
+  padding:10px 15px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.danger {
+  background:#fff0f0;
+  color:var(--red);
+  border:0;
+  padding:9px 12px;
+  border-radius:7px;
+  font-weight:700;
+}
+
+.success {
+  background:#e8f7ef;
+  color:var(--green);
+  border:0;
+  padding:9px 12px;
+  border-radius:7px;
+  font-weight:700;
+}
+
+button:disabled { opacity:.6; cursor:not-allowed; }
+
+.message {
+  margin-top:14px;
+  font-size:13px;
+  color:var(--red);
+  white-space:pre-wrap;
+}
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:235px;
+  background:var(--navy);
+  color:white;
+  padding:25px 15px;
+  flex-shrink:0;
+}
+
+.sidebar .logo { color:white; padding:0 12px 25px; }
+
+.nav-btn {
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  background:transparent;
+  color:#c6d0dd;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:5px;
+  font-weight:600;
+}
+
+.nav-btn:hover,.nav-btn.active {
+  background:#ffffff18;
+  color:white;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:30px;
+}
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+h1 { font-size:25px; margin:0; color:var(--navy); }
+h2 { font-size:19px; margin:0 0 15px; }
+
+.muted { color:var(--muted); font-size:13px; }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+}
+
+.stat {
+  background:white;
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:13px;
+}
+
+.stat strong {
+  display:block;
+  font-size:28px;
+  color:var(--navy);
+  margin-top:8px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  margin-top:20px;
+}
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td {
+  text-align:left;
+  padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  vertical-align:middle;
+}
+
+th {
+  color:var(--muted);
+  font-weight:700;
+  background:#fafbfd;
+}
+
+.actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.actions button { font-size:12px; }
+
+.status {
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.pending { background:#fff4df; color:#9b6500; }
+.approved { background:#e5f6ed; color:#16845b; }
+.rejected { background:#ffeded; color:#b33b3b; }
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 15px;
+}
+
+.form-grid .full { grid-column:1/-1; }
+
+.form-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:750px) {
+  .layout { display:block; }
+  .sidebar {
+    width:100%;
+    padding:15px;
+  }
+  .sidebar .logo { padding:0 8px 12px; }
+  .nav-list {
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+  }
+  .nav-btn {
+    width:auto;
+    white-space:nowrap;
+    margin:0;
+    padding:9px 12px;
+  }
+  .main { padding:18px 13px; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-grid .full { grid-column:auto; }
+  .topbar { align-items:flex-start; }
+}
 </style>
 </head>
+
 <body>
 
-<section id="login" class="login">
-<h2>VyaparSetu Admin</h2>
-<p class="small">Secure administrator login</p>
-<label>Administrator Email</label>
-<input id="email" type="email" autocomplete="username">
-<label>Password</label>
-<input id="password" type="password" autocomplete="current-password">
-<button id="loginBtn" onclick="login()">Secure Login</button>
-<p id="message"></p>
+<section id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">Vyapar<span>Setu</span></div>
+    <div class="subtitle">Administrator access</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Email address</label>
+        <input id="loginEmail" type="email" required placeholder="Admin email">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPassword" type="password" required placeholder="Password">
+      </div>
+
+      <div class="field">
+        <button class="primary" id="loginButton" type="submit" style="width:100%">
+          Login to Dashboard
+        </button>
+      </div>
+    </form>
+
+    <div id="loginMessage" class="message"></div>
+  </div>
 </section>
 
-<div id="app">
-<header>
-<strong>VYAPARSETU | ADMIN</strong>
-<button class="secondary" onclick="logout()">Logout</button>
-</header>
-<div class="layout">
-<nav id="nav">
-<button class="active" data-page="overview" onclick="showPage('overview',this)">Overview</button>
-<button data-page="team_members" onclick="showPage('team_members',this)">Team Members</button>
-<button data-page="gallery" onclick="showPage('gallery',this)">Gallery</button>
-<button data-page="businesses" onclick="showPage('businesses',this)">Businesses</button>
-<button data-page="announcements" onclick="showPage('announcements',this)">Announcements</button>
-<button data-page="enquiries" onclick="showPage('enquiries',this)">Enquiries</button>
-<button data-page="site_content" onclick="showPage('site_content',this)">Site Content</button>
-</nav>
-<main id="main">
-<h2>Dashboard Overview</h2>
-<div class="stats" id="stats"></div>
-<div class="card"><h3>Welcome to VyaparSetu</h3>
-<p>Manage your website content, team, gallery, local businesses and customer enquiries from here.</p></div>
-</main>
-</div>
-</div>
+<section id="dashboard" class="layout hidden">
+
+  <aside class="sidebar">
+    <div class="logo">Vyapar<span>Setu</span></div>
+    <div class="nav-list">
+      <button class="nav-btn active" data-page="overview">Overview</button>
+      <button class="nav-btn" data-page="businesses">Businesses</button>
+      <button class="nav-btn" data-page="team_members">Team Members</button>
+      <button class="nav-btn" data-page="gallery">Gallery</button>
+      <button class="nav-btn" data-page="announcements">Announcements</button>
+      <button class="nav-btn" data-page="enquiries">Enquiries</button>
+      <button class="nav-btn" data-page="site_content">Site Content</button>
+      <button class="nav-btn" id="logoutButton">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard Overview</h1>
+        <div class="muted">Manage your VyaparSetu platform</div>
+      </div>
+    </div>
+
+    <div id="pageContent"></div>
+  </main>
+
+</section>
 
 <script>
 const SUPABASE_URL = "https://wrjrfpncrpcbibolbwko.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wRDl-kY6ubMuGRBZn_yAKg_6Xyxgl9v";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentPage = "overview";
+let currentRows = [];
+let editingId = null;
 
 const configs = {
-team_members:{
-title:"Team Members",
-fields:["name","designation","photo_url","bio","display_order","is_published"],
-labels:["Name","Designation","Photo URL","Bio","Display Order","Published"],
-types:["text","text","text","textarea","number","checkbox"]
-},
-gallery:{
-title:"Gallery",
-fields:["title","image_url","display_order","is_published"],
-labels:["Title","Image URL","Display Order","Published"],
-types:["text","text","number","checkbox"]
-},
-businesses:{
-title:"Businesses",
-fields:["business_name","category","description","address","image_url","is_published"],
-labels:["Business Name","Category","Description","Address","Image URL","Published"],
-types:["text","text","textarea","textarea","text","checkbox"]
-},
-announcements:{
-title:"Announcements",
-fields:["title","description","is_published"],
-labels:["Title","Description","Published"],
-types:["text","textarea","checkbox"]
-},
-site_content:{
-title:"Site Content",
-fields:["content_key","content_value"],
-labels:["Content Key","Content Value (JSON)"],
-types:["text","textarea"]
-}
+  businesses: {
+    title: "Business Applications",
+    fields: [
+      {key:"business_name",label:"Business Name",required:true},
+      {key:"category",label:"Category"},
+      {key:"description",label:"Description",type:"textarea"},
+      {key:"address",label:"Address",type:"textarea"},
+      {key:"phone",label:"Phone"},
+      {key:"whatsapp",label:"WhatsApp"},
+      {key:"contact_email",label:"Contact Email",type:"email"},
+      {key:"website",label:"Website"},
+      {key:"image_url",label:"Image URL"},
+      {key:"approval_status",label:"Approval Status",type:"select",
+       options:["pending","approved","rejected"]}
+    ],
+    columns:["business_name","category","phone","approval_status"]
+  },
+
+  team_members: {
+    title:"Team Members",
+    fields:[
+      {key:"name",label:"Name",required:true},
+      {key:"designation",label:"Designation"},
+      {key:"photo_url",label:"Photo URL"},
+      {key:"bio",label:"Bio",type:"textarea"},
+      {key:"display_order",label:"Display Order",type:"number"},
+      {key:"is_published",label:"Published",type:"checkbox"}
+    ],
+    columns:["name","designation","is_published"]
+  },
+
+  gallery: {
+    title:"Gallery",
+    fields:[
+      {key:"title",label:"Title"},
+      {key:"image_url",label:"Image URL",required:true},
+      {key:"display_order",label:"Display Order",type:"number"},
+      {key:"is_published",label:"Published",type:"checkbox"}
+    ],
+    columns:["title","image_url","is_published"]
+  },
+
+  announcements: {
+    title:"Announcements",
+    fields:[
+      {key:"title",label:"Title",required:true},
+      {key:"description",label:"Description",type:"textarea"},
+      {key:"is_published",label:"Published",type:"checkbox"}
+    ],
+    columns:["title","is_published"]
+  },
+
+  site_content: {
+    title:"Site Content",
+    fields:[
+      {key:"content_key",label:"Content Key",required:true},
+      {key:"content_value",label:"Content Value (JSON)",type:"textarea",required:true}
+    ],
+    columns:["content_key","content_value"]
+  }
 };
 
-function showMessage(message){
-document.getElementById("message").textContent=message;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-async function login(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const btn=document.getElementById("loginBtn");
-btn.disabled=true;
-showMessage("Checking login...");
-try{
-const {error}=await db.auth.signInWithPassword({email,password});
-if(error)throw error;
-const {data,isAdminError}=await db.rpc("is_vyaparsetu_admin");
-if(isAdminError)throw isAdminError;
-if(data!==true){
-await db.auth.signOut();
-throw new Error("Administrator access denied.");
-}
-document.getElementById("login").style.display="none";
-document.getElementById("app").style.display="block";
-await overview();
-}catch(e){
-showMessage(e.message||"Login failed.");
-}finally{btn.disabled=false;}
+function showMessage(elementId,message,isError=true) {
+  const element=document.getElementById(elementId);
+  element.textContent=message;
+  element.style.color=isError ? "#c74747" : "#16845b";
 }
 
-async function logout(){
-await db.auth.signOut();
-document.getElementById("app").style.display="none";
-document.getElementById("login").style.display="block";
-document.getElementById("password").value="";
-showMessage("You have logged out.");
+document.getElementById("loginForm").addEventListener("submit",login);
+
+async function login(event) {
+  event.preventDefault();
+
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  const button=document.getElementById("loginButton");
+
+  button.disabled=true;
+  button.textContent="Checking...";
+
+  try {
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error) throw error;
+
+    const {data,error:adminError}=await db.rpc("is_vyaparsetu_admin");
+    if(adminError) throw adminError;
+
+    if(data !== true) {
+      await db.auth.signOut();
+      throw new Error("This account does not have administrator access.");
+    }
+
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    await showPage("overview");
+
+  } catch(error) {
+    showMessage("loginMessage",error.message);
+  } finally {
+    button.disabled=false;
+    button.textContent="Login to Dashboard";
+  }
 }
 
-function showPage(page,button){
-currentPage=page;
-document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
-if(page==="overview")overview();
-else loadTable(page);
-}
-
-async function overview(){
-currentPage="overview";
-document.getElementById("main").innerHTML="<h2>Dashboard Overview</h2><div class='stats' id='stats'>Loading...</div><div class='card'><h3>Welcome to VyaparSetu</h3><p>Manage your website content, team, gallery, local businesses and customer enquiries.</p></div>";
-const names=["team_members","gallery","businesses","announcements","enquiries"];
-let html="";
-for(const name of names){
-const {count,error}=await db.from(name).select("*",{count:"exact",head:true});
-html+=`<div class="stat">${name.replace("_"," ").toUpperCase()}<strong>${error?"—":count}</strong></div>`;
-}
-document.getElementById("stats").innerHTML=html;
-}
-
-async function loadTable(table){
-if(!configs[table]&&table!=="enquiries")return;
-const cfg=configs[table];
-const title=cfg?cfg.title:"Customer Enquiries";
-document.getElementById("main").innerHTML=`
-<h2>${title}</h2>
-<div class="card" id="editor">
-<h3 id="formTitle">Add New ${title}</h3>
-<form id="dataForm" onsubmit="saveRow(event,'${table}')">
-<div class="formgrid" id="fields"></div>
-<button type="submit">Save</button>
-<button type="button" class="secondary" onclick="resetForm('${table}')">Clear</button>
-</form>
-<p class="small" id="formMessage"></p>
-</div>
-<div class="card">
-<div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"><tr><td>Loading...</td></tr></tbody></table></div>
-</div>`;
-if(table==="enquiries"){
-document.getElementById("editor").style.display="none";
-}else{
-cfg.fields.forEach((f,i)=>{
-const wrap=document.createElement("label");
-wrap.textContent=cfg.labels[i];
-let el;
-if(cfg.types[i]==="textarea")el=document.createElement("textarea");
-else if(cfg.types[i]==="checkbox")el=document.createElement("input");
-else el=document.createElement("input");
-el.id="f_"+f;
-el.type=cfg.types[i]==="checkbox"?"checkbox":cfg.types[i];
-wrap.appendChild(el);
-document.getElementById("fields").appendChild(wrap);
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.reload();
 });
-}
-await refreshRows(table);
-}
 
-async function refreshRows(table){
-const cfg=configs[table];
-const {data,error}=await db.from(table).select("*").order("created_at",{ascending:false}).limit(100);
-if(error){document.getElementById("tbody").innerHTML=`<tr><td>${escapeHtml(error.message)}</td></tr>`;return;}
-const columns=table==="enquiries"?["name","email","message"]:cfg.fields;
-document.getElementById("thead").innerHTML="<tr>"+columns.map(c=>`<th>${escapeHtml(c)}</th>`).join("")+(table==="enquiries"?"":"<th>Actions</th>")+"</tr>";
-document.getElementById("tbody").innerHTML=data.map(row=>{
-const cells=columns.map(c=>`<td>${escapeHtml(displayValue(row[c]))}</td>`).join("");
-const actions=table==="enquiries"?"":`<td><button class="secondary" onclick="editRow('${table}','${row.id}')">Edit</button> <button class="danger" onclick="deleteRow('${table}','${row.id}')">Delete</button></td>`;
-return `<tr>${cells}${actions}</tr>`;
-}).join("")||`<tr><td colspan="${columns.length+1}">No records found.</td></tr>`;
-window.rowCache=window.rowCache||{};
-window.rowCache[table]=data;
-}
-
-function displayValue(v){
-if(typeof v==="boolean")return v?"Yes":"No";
-if(v===null||v===undefined)return "";
-if(typeof v==="object")return JSON.stringify(v);
-return String(v);
-}
-function escapeHtml(v){
-return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-let editingId=null;
-
-function editRow(table,id){
-const cfg=configs[table];
-const row=(window.rowCache[table]||[]).find(r=>String(r.id)===String(id));
-if(!row)return;
-editingId=id;
-cfg.fields.forEach(f=>{
-const el=document.getElementById("f_"+f);
-if(el.type==="checkbox")el.checked=!!row[f];
-else el.value=f==="content_value"?(typeof row[f]==="string"?row[f]:JSON.stringify(row[f],null,2)):row[f]??"";
+document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
 });
-document.getElementById("formTitle").textContent="Edit Record";
-document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+
+async function showPage(page) {
+  currentPage=page;
+  editingId=null;
+
+  document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  document.getElementById("pageTitle").textContent =
+    page==="overview" ? "Dashboard Overview" : configs[page]?.title || page;
+
+  if(page==="overview") {
+    await loadOverview();
+  } else {
+    await loadTable(page);
+  }
 }
 
-function resetForm(table){
-editingId=null;
-document.getElementById("dataForm").reset();
-document.getElementById("formTitle").textContent="Add New "+configs[table].title;
+async function loadOverview() {
+  const content=document.getElementById("pageContent");
+  content.innerHTML="<div class='panel'>Loading dashboard...</div>";
+
+  try {
+    const tables=["businesses","team_members","gallery","announcements","enquiries"];
+
+    const results=await Promise.all(
+      tables.map(table=>db.from(table).select("*",{count:"exact",head:true}))
+    );
+
+    results.forEach(result=>{
+      if(result.error) throw result.error;
+    });
+
+    const pendingResult=await db.from("businesses")
+      .select("*",{count:"exact",head:true})
+      .eq("approval_status","pending");
+
+    if(pendingResult.error) throw pendingResult.error;
+
+    const names=["Businesses","Team Members","Gallery Items","Announcements","Enquiries"];
+    const stats=results.map((result,index)=>`
+      <div class="stat">
+        <div class="muted">${names[index]}</div>
+        <strong>${result.count ?? 0}</strong>
+      </div>
+    `).join("");
+
+    content.innerHTML=`
+      <div class="stats">
+        ${stats}
+        <div class="stat">
+          <div class="muted">Pending Applications</div>
+          <strong>${pendingResult.count ?? 0}</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Business Applications</h2>
+        <p class="muted">Review business registrations before publishing them on the public website.</p>
+        <button class="primary" onclick="showPage('businesses')">Review Applications</button>
+      </div>
+    `;
+  } catch(error) {
+    content.innerHTML=`<div class="panel">Could not load dashboard: ${escapeHTML(error.message)}</div>`;
+  }
 }
 
-async function saveRow(event,table){
-event.preventDefault();
-const cfg=configs[table],record={};
-cfg.fields.forEach(f=>{
-const el=document.getElementById("f_"+f);
-record[f]=el.type==="checkbox"?el.checked:el.value.trim();
-});
-if(table==="site_content"){
-try{record.content_value=JSON.parse(record.content_value);}
-catch(e){document.getElementById("formMessage").textContent="Content Value must be valid JSON.";return;}
-}
-const result=editingId
-?await db.from(table).update(record).eq("id",editingId)
-:await db.from(table).insert(record);
-if(result.error){document.getElementById("formMessage").textContent=result.error.message;return;}
-document.getElementById("formMessage").textContent="Saved successfully.";
-resetForm(table);
-await refreshRows(table);
+async function loadTable(table) {
+  const content=document.getElementById("pageContent");
+  content.innerHTML="<div class='panel'>Loading...</div>";
+
+  if(table==="enquiries") {
+    await loadEnquiries();
+    return;
+  }
+
+  const config=configs[table];
+  if(!config) return;
+
+  const orderColumn=table==="site_content" ? "updated_at" : "created_at";
+
+  const {data,error}=await db.from(table).select("*").order(orderColumn,{ascending:false});
+
+  if(error) {
+    content.innerHTML=`<div class="panel">Error: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+
+  currentRows=data || [];
+
+  content.innerHTML=`
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>${escapeHTML(config.title)}</h2>
+        <button class="primary" id="addNewButton">+ Add New</button>
+      </div>
+      <div class="muted">Manage records in this section.</div>
+      <div class="table-wrap" style="margin-top:18px">
+        <table>
+          <thead>
+            <tr>
+              ${config.columns.map(column=>`<th>${escapeHTML(column.replaceAll("_"," "))}</th>`).join("")}
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${currentRows.length ? currentRows.map(row=>renderRow(table,row)).join("") :
+              `<tr><td colspan="${config.columns.length+1}">No records found.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="editorArea"></div>
+  `;
+
+  document.getElementById("addNewButton").addEventListener("click",()=>openEditor(table,null));
+
+  content.querySelectorAll("[data-action]").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const id=button.dataset.id;
+      const action=button.dataset.action;
+
+      if(action==="edit") {
+        openEditor(table,id);
+      } else if(action==="delete") {
+        await deleteRecord(table,id);
+      } else if(action==="approve") {
+        await updateBusinessStatus(id,"approved");
+      } else if(action==="reject") {
+        await updateBusinessStatus(id,"rejected");
+      }
+    });
+  });
 }
 
-async function deleteRow(table,id){
-if(!confirm("Are you sure you want to delete this record?"))return;
-const {error}=await db.from(table).delete().eq("id",id);
-if(error){alert(error.message);return;}
-await refreshRows(table);
+function renderRow(table,row) {
+  const config=configs[table];
+
+  const cells=config.columns.map(column=>{
+    let value=row[column];
+
+    if(column==="approval_status") {
+      const status=value || "pending";
+      return `<td><span class="status ${escapeHTML(status)}">${escapeHTML(status)}</span></td>`;
+    }
+
+    if(column==="is_published") {
+      return `<td>${value ? "Yes" : "No"}</td>`;
+    }
+
+    if(column==="content_value") {
+      value=JSON.stringify(value);
+    }
+
+    return `<td>${escapeHTML(value)}</td>`;
+  }).join("");
+
+  const id=escapeHTML(row.id);
+
+  let actions="";
+
+  if(table==="businesses") {
+    actions=`
+      <button class="success" data-action="approve" data-id="${id}">Approve</button>
+      <button class="danger" data-action="reject" data-id="${id}">Reject</button>
+      <button class="secondary" data-action="edit" data-id="${id}">Edit</button>
+      <button class="danger" data-action="delete" data-id="${id}">Delete</button>
+    `;
+  } else {
+    actions=`
+      <button class="secondary" data-action="edit" data-id="${id}">Edit</button>
+      <button class="danger" data-action="delete" data-id="${id}">Delete</button>
+    `;
+  }
+
+  return `<tr>${cells}<td><div class="actions">${actions}</div></td></tr>`;
 }
 
-document.getElementById("password").addEventListener("keydown",e=>{
-if(e.key==="Enter")login();
-});
+async function loadEnquiries() {
+  const content=document.getElementById("pageContent");
+
+  const {data,error}=await db.from("enquiries")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error) {
+    content.innerHTML=`<div class="panel">Error: ${escapeHTML(error.message)}</div>`;
+    return;
+  }
+
+  currentRows=data || [];
+
+  content.innerHTML=`
+    <div class="panel">
+      <h2>Customer Enquiries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr></thead>
+          <tbody>
+            ${currentRows.length ? currentRows.map(row=>`
+              <tr>
+                <td>${escapeHTML(row.name)}</td>
+                <td>${escapeHTML(row.email)}</td>
+                <td>${escapeHTML(row.message)}</td>
+                <td>${row.created_at ? escapeHTML(new Date(row.created_at).toLocaleString()) : "—"}</td>
+              </tr>
+            `).join("") : "<tr><td colspan='4'>No enquiries found.</td></tr>"}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openEditor(table,id) {
+  const config=configs[table];
+  const row=id ? currentRows.find(item=>String(item.id)===String(id)) : null;
+
+  editingId=id;
+  const area=document.getElementById("editorArea");
+
+  area.innerHTML=`
+    <div class="panel">
+      <h2>${row ? "Edit Record" : "Add New Record"}</h2>
+      <form id="recordForm">
+        <div class="form-grid">
+          ${config.fields.map(field=>{
+            let value=row ? row[field.key] : "";
+
+            if(field.key==="content_value" && row) {
+              value=JSON.stringify(value,null,2);
+            }
+
+            if(field.type==="checkbox") {
+              return `
+                <div class="field full">
+                  <label>
+                    <input type="checkbox" name="${field.key}" ${value ? "checked" : ""}
+                    style="width:auto;margin-right:8px">
+                    ${escapeHTML(field.label)}
+                  </label>
+                </div>
+              `;
+            }
+
+            let input="";
+
+            if(field.type==="textarea") {
+              input=`<textarea name="${field.key}" ${field.required ? "required" : ""}>${escapeHTML(value ?? "")}</textarea>`;
+            } else if(field.type==="select") {
+              input=`<select name="${field.key}">
+                ${field.options.map(option=>`
+                  <option value="${option}" ${value===option ? "selected" : ""}>${option}</option>
+                `).join("")}
+              </select>`;
+            } else {
+              input=`<input name="${field.key}" type="${field.type || "text"}"
+                value="${escapeHTML(value ?? "")}" ${field.required ? "required" : ""}>`;
+            }
+
+            return `
+              <div class="field ${field.type==="textarea" ? "full" : ""}">
+                <label>${escapeHTML(field.label)}</label>
+                ${input}
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save Record</button>
+          <button class="secondary" type="button" id="cancelEdit">Cancel</button>
+        </div>
+        <div id="formMessage" class="message"></div>
+      </form>
+    </div>
+  `;
+
+  document.getElementById("recordForm").addEventListener("submit",event=>saveRecord(event,table));
+  document.getElementById("cancelEdit").addEventListener("click",()=>{
+    area.innerHTML="";
+    editingId=null;
+  });
+
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function saveRecord(event,table) {
+  event.preventDefault();
+
+  const form=event.target;
+  const config=configs[table];
+  const record={};
+
+  for(const field of config.fields) {
+    const input=form.elements[field.key];
+
+    if(field.type==="checkbox") {
+      record[field.key]=input.checked;
+    } else {
+      const value=input.value.trim();
+
+      if(field.key==="content_value") {
+        try {
+          record[field.key]=JSON.parse(value);
+        } catch {
+          showMessage("formMessage","Content Value must be valid JSON.");
+          return;
+        }
+      } else if(field.type==="number") {
+        record[field.key]=value==="" ? 0 : Number(value);
+      } else {
+        record[field.key]=value || null;
+      }
+    }
+  }
+
+  if(table==="businesses") {
+    record.is_published=record.approval_status==="approved";
+  }
+
+  const button=form.querySelector("button[type=submit]");
+  button.disabled=true;
+  button.textContent="Saving...";
+
+  try {
+    let result;
+
+    if(editingId) {
+      result=await db.from(table).update(record).eq("id",editingId);
+    } else {
+      result=await db.from(table).insert(record);
+    }
+
+    if(result.error) throw result.error;
+
+    document.getElementById("editorArea").innerHTML="";
+    editingId=null;
+    await loadTable(table);
+
+  } catch(error) {
+    showMessage("formMessage",error.message);
+  } finally {
+    if(button.isConnected) {
+      button.disabled=false;
+      button.textContent="Save Record";
+    }
+  }
+}
+
+async function updateBusinessStatus(id,status) {
+  const action=status==="approved" ? "approve" : "reject";
+
+  if(!confirm(`Are you sure you want to ${action} this business?`)) return;
+
+  const {error}=await db.from("businesses")
+    .update({
+      approval_status:status,
+      is_published:status==="approved"
+    })
+    .eq("id",id);
+
+  if(error) {
+    alert("Could not update business: "+error.message);
+    return;
+  }
+
+  alert(`Business ${status} successfully.`);
+  await loadTable("businesses");
+}
+
+async function deleteRecord(table,id) {
+  if(!confirm("Are you sure you want to delete this record?")) return;
+
+  const {error}=await db.from(table).delete().eq("id",id);
+
+  if(error) {
+    alert("Delete failed: "+error.message);
+    return;
+  }
+
+  await loadTable(table);
+}
+
+(async function checkExistingSession() {
+  const {data}=await db.auth.getSession();
+
+  if(data.session) {
+    const {data:isAdmin,error}=await db.rpc("is_vyaparsetu_admin");
+
+    if(!error && isAdmin===true) {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+      await showPage("overview");
+    } else {
+      await db.auth.signOut();
+    }
+  }
+})();
 </script>
+
 </body>
 </html>
